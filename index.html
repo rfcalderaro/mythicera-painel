@@ -60,9 +60,10 @@ button:disabled{opacity:.55;cursor:default}
 #lt-msg{position:absolute;left:50%;top:2px;transform:translateX(-50%);margin:0;padding:2px 12px;border-radius:7px;background:#1b0f24d9;color:var(--ouro);font-size:14px;white-space:nowrap;pointer-events:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #lt-baixo{width:100%;max-width:560px;margin:auto;min-height:166px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
 .lt-tx{margin:0;font-size:14px;line-height:1.3;color:var(--fraco);min-height:37px}.lt-tx b{color:var(--texto)}
-.lt-sk{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.lt-sk button{padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:1px}.lt-sk img{width:40px;height:40px}.lt-sk small{font-size:12px;white-space:nowrap}
-.lt-sk button[aria-pressed=true],.lt-ia button[aria-pressed=true]{background:#6b3d17;border-color:var(--ouro)}
-.lt-vai{position:relative;overflow:hidden;min-height:46px}.lt-vai i{position:absolute;left:0;bottom:0;height:4px;background:#1f0e05;width:100%}
+.lt-sk{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.lt-sk button{touch-action:none;-webkit-touch-callout:none;cursor:grab;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:1px}.lt-sk img{width:54px;height:54px;pointer-events:none}.lt-sk small{font-size:13px;white-space:nowrap}.lt-sk [aria-disabled=true]{opacity:.45;cursor:default}.lt-sk .cheia{border-color:var(--ouro);background:#6b3d17}.lt-sk .pega{border-color:var(--ouro);transform:scale(.94)}
+.lt-fant{position:fixed;left:0;top:0;width:52px;height:52px;pointer-events:none;z-index:6;filter:drop-shadow(0 4px 8px #0009)}.lt-fant[hidden]{display:none}
+.lt-ia button[aria-pressed=true]{background:#6b3d17;border-color:var(--ouro)}
+.lt-tempo{height:4px;border-radius:2px;background:#120819;overflow:hidden}.lt-tempo i{display:block;height:100%;background:var(--ouro);width:100%}
 .lt-ia{display:flex;gap:10px;justify-content:center;padding:10px 0}.lt-ia button{min-width:84px;min-height:46px}.lt-fim{text-align:center;font-size:18px;margin:0}
 @media(max-width:820px){.herois,.opcoes{grid-template-columns:repeat(2,1fr)}.trilha{grid-template-columns:repeat(4,1fr);row-gap:14px}}
 @media(max-width:460px){.heroi{grid-template-columns:44px 1fr}.heroi img{width:44px;height:44px}.vai{margin-left:0}}
@@ -252,12 +253,13 @@ function ficha(b,h,pc){
 }
 
 // ---------- luta 1x1 por turnos, no jeito do 8bit Idle: os dois escolhem, avanços resolvem primeiro, depois os golpes.
+// No celular não existe ataque básico: só as 3 skills e o ultimate. Skill 1 e avanço nunca recarregam juntos, então sempre há uma jogada.
 // As fichas (dano, área, status, passiva, relíquia) são as mesmas do jogo no PC. Distâncias em "passos", como nas fichas.
 const LARG=10,ALT=12,CORPO=.35,ESCALA=1,CHEIA=80;
 const RUINS=["Fraqueza","Lentidão","Quebra","Vulnerável","Cegueira","Sangramento","Veneno","Confusão","Queimadura","Silêncio","Encolhido"];
 const DORES=["Sangramento","Veneno","Queimadura"];
 const COR_ST={"Fraqueza":"#b06ad8","Lentidão":"#7fa0ff","Atordoado":"#ffe14a","Escudo":"#ffb84a","Quebra":"#ff5a7a","Embalo":"#8ef0c8","Vulnerável":"#f0507a","Cegueira":"#e8e2c0","Sangramento":"#ff5a64","Veneno":"#8fd13a","Confusão":"#ff9ae0","Queimadura":"#ff7a2a","Silêncio":"#98a4ff","Invisível":"#c0d8f0","Reflexo":"#9fe8ff","Gigante":"#ffb060","Encolhido":"#d0a0ff"};
-const DIZ_ST={"Fraqueza":"causa 30% menos dano","Lentidão":"avança só a metade","Atordoado":"perde a vez","Escudo":"sofre 40% menos","Quebra":"sofre 20% mais","Embalo":"próximo golpe mais forte","Vulnerável":"sofre 30% mais","Cegueira":"a mira sai torta","Sangramento":"perde vida por rodada","Veneno":"perde vida por rodada","Confusão":"pode mirar ao contrário","Queimadura":"perde vida por rodada","Silêncio":"só ataca e avança","Invisível":"o rival erra a mira","Reflexo":"devolve 30% do dano","Gigante":"causa 25% mais","Encolhido":"causa 25% menos"};
+const DIZ_ST={"Fraqueza":"causa 30% menos dano","Lentidão":"avança só a metade","Atordoado":"perde a vez","Escudo":"sofre 40% menos","Quebra":"sofre 20% mais","Embalo":"próximo golpe mais forte","Vulnerável":"sofre 30% mais","Cegueira":"a mira sai torta","Sangramento":"perde vida por rodada","Veneno":"perde vida por rodada","Confusão":"pode mirar ao contrário","Queimadura":"perde vida por rodada","Silêncio":"sem skill 2 e sem ultimate","Invisível":"o rival erra a mira","Reflexo":"devolve 30% do dano","Gigante":"causa 25% mais","Encolhido":"causa 25% menos"};
 // coisas criadas por skills: [vida, rodadas, parte do dano por rodada, passos que anda, alcance]
 const COISA={torre:[170,3,.3,0,6.5],canhao:[170,3,.4,0,7.5],robo:[200,3,.3,1.6,5],veiculo:[150,3,.4,5,1.4],voador:[90,3,.3,2.4,5],totem:[180,3,.5,0,2],fabrica:[220,3,.3,0,7],invoca:[110,2,.45,4,1.5]};
 const cad=(a,b,c)=>Math.min(c,Math.max(b,a)),longe=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),sorte=l=>l[Math.floor(Math.random()*l.length)];
@@ -286,14 +288,13 @@ function pas(L,l,al,id,slot){
   for(const q of [l.f.pa,l.rel])if(q&&q.id==id+"@"&&vale(L,l,al,q.quando,slot))t+=+q.valor*(q.quando=="rodada"?Math.min(1,.25+L.rodada/4):1);
   return t;
 }
-const podeUsar=(l,s)=>!l.st.Atordoado&&(s=="ataque"||(s=="ult"?l.carga>=CHEIA:l.cd[s]<=0))&&!(l.st.Silêncio&&s!="ataque"&&s!="s2");
+const podeUsar=(l,s)=>!l.st.Atordoado&&(s=="ult"?l.carga>=CHEIA:l.cd[s]<=0)&&!(l.st.Silêncio&&(s=="s3"||s=="ult"));
 const alcanceAvanco=l=>l.f.s.s2.a*l.r.avanco*(l.st.Lentidão?.5:1);
 const ehCoisa=k=>k.e in COISA;
 
 /** A área da ação: k = circulo, linha, cone, cruz, chuva ou avanço */
 function forma(l,slot,mira){
   const p={x:l.x,y:l.y},d=rumo(p,mira),q=longe(p,mira);
-  if(slot=="ataque"){const a=l.f.at;return a.t=="corpo"?{k:"cone",o:p,d,len:a.a/2+.75,meio:.95}:{k:"linha",segs:[[p,mais(p,d,6.2)]],w:.22,tiro:true}}
   if(slot=="s2"){const f=dentro(mais(p,d,Math.min(q,alcanceAvanco(l))));return {k:"avanco",segs:[[p,f]],w:.45,fim:f}}
   const s=l.f.s[slot],c=dentro(mais(p,d,Math.min(q,s.a)));
   if(ehCoisa(s))return {k:"circulo",c:dentro(mais(p,d,1.2)),r:.9,cria:true};
@@ -394,7 +395,7 @@ function rodada(L,planos){
     else if(eu.st.Cegueira||(l[1-i].st.Invisível&&pl.slot!="s2"))m=mais(eu,gira(d,(Math.random()<.5?-1:1)*(.25+Math.random()*.4)),q*(.75+Math.random()*.5));
     return {slot:pl.slot,mira:m};
   });
-  planos.forEach((pl,i)=>{if(!pl)return;if(pl.slot=="ult"){l[i].carga=0;l[i].ultT=2}else if(pl.slot!="ataque")l[i].cd[pl.slot]=pl.slot=="s3"?3:2});
+  planos.forEach((pl,i)=>{if(!pl)return;if(pl.slot=="ult"){l[i].carga=0;l[i].ultT=2}else l[i].cd[pl.slot]=pl.slot=="s3"?3:2});
   const minhas=L.coisas.length;
   // 1) avanços, juntos
   const av=planos.map((pl,i)=>pl&&pl.slot=="s2"?forma(l[i],"s2",pl.mira):null),antes=l.map(x=>({x:x.x,y:x.y}));
@@ -409,7 +410,7 @@ function rodada(L,planos){
   const gs=planos.map((pl,i)=>{
     if(!pl||pl.slot=="s2")return null;
     const s=l[i].f.s[pl.slot],al=l[1-i];let m=pl.mira;
-    if(s&&["marca","corrente","ricochete","teleporte","tornado","salto","chuva","clones","prisao"].includes(s.e)&&s.f=="circle"&&longe(m,al)<(s.e=="marca"?3:1.8)&&!al.st.Invisível)m={x:al.x,y:al.y};      // estas perseguem quem está perto da mira
+    if(["marca","corrente","ricochete","teleporte","tornado","salto","chuva","clones","prisao"].includes(s.e)&&s.f=="circle"&&longe(m,al)<(s.e=="marca"?3:1.8)&&!al.st.Invisível)m={x:al.x,y:al.y};      // estas perseguem quem está perto da mira
     return {slot:pl.slot,s,mira:m,sh:forma(l[i],pl.slot,m)};
   });
   const alvo=l.map(x=>({x:x.x,y:x.y}));
@@ -435,10 +436,6 @@ function rodada(L,planos){
 function quebra(L,i,sh,pct){for(const c of L.coisas)if(c.o!=i&&c.vida<900&&c.n>0&&pega(sh,c,.3)>=0){c.vida-=2.5*pct*ESCALA;ev(L,"bum",{p:{x:c.x,y:c.y},r:.5,cor:"#fff"});if(c.vida<=0)c.n=0}}
 function solta(L,i,g,onde){
   const eu=L.l[i],al=L.l[1-i],{slot,s,sh}=g;
-  if(slot=="ataque"){
-    const a=eu.f.at,pct=a.d.reduce((x,y)=>x+y,0)*.6;
-    ev(L,"golpe",{i,slot,sh,nome:a.n,cor:eu.f.c});quebra(L,i,sh,pct);const t=pega(sh,onde);if(t>=0)acerta(L,i,pct*(1-.3*t),slot);return;
-  }
   const cor=s.c,pct=s.d*(s.x||1);
   ev(L,"golpe",{i,slot,sh,nome:s.n,cor,e:s.e});
   quebra(L,i,sh,pct);
@@ -500,14 +497,14 @@ function pensa(L,i,nivel){
   const corpo=eu.f.at.t=="corpo",ideal=corpo?1.2:4;
   const onde=[[{x:al.x,y:al.y},1]];
   if(podeUsar(al,"s2")){const q=alcanceAvanco(al),d=rumo(al,eu);onde[0][1]=.6;onde.push([dentro(mais(al,d,Math.min(q,longe(al,eu)))),.16],[dentro(mais(al,gira(d,1.6),q)),.12],[dentro(mais(al,gira(d,-1.6),q)),.12])}
-  const risco=p=>Math.max(0,...["ataque","s1","s3","ult"].filter(s=>podeUsar(al,s)).map(s=>{const k=al.f.s[s],sh=forma(al,s,p);return pega(sh,p)>=0?(k?k.d*(k.x||1)+(s=="s1"&&eu.firme<=0?35:0):al.f.at.d.reduce((x,y)=>x+y,0)*.6):0}));
+  const risco=p=>Math.max(0,...["s1","s3","ult"].filter(s=>podeUsar(al,s)).map(s=>{const k=al.f.s[s],sh=forma(al,s,p);return pega(sh,p)>=0?k.d*(k.x||1)+(s=="s1"&&eu.firme<=0?35:0):0}));
   const aqui=risco(eu),op=[];
-  for(const s of ["ataque","s1","s3","ult"]){
-    if(!podeUsar(eu,s))continue;const k=eu.f.s[s],dn=k?k.d*(k.x||1):eu.f.at.d.reduce((x,y)=>x+y,0)*.6;
+  for(const s of ["s1","s3","ult"]){
+    if(!podeUsar(eu,s))continue;const k=eu.f.s[s],dn=k.d*(k.x||1);
     for(const [m] of onde){let v=0;const sh=forma(eu,s,m);
       for(const [p,w] of onde){const t=pega(sh,p);if(t>=0)v+=w*(dn*(1-.35*t)+(s=="s1"&&al.firme<=0?35:s=="s3"?18:0))}
-      if(k&&(ehCoisa(k)||["orbita","mina","tornado","poca"].includes(k.e)))v=Math.max(v*.7,longe(eu,al)<6?dn*.7:dn*.3);
-      if(k&&k.fx=="shield")v+=15;if(s=="ult")v*=.95;
+      if((ehCoisa(k)||["orbita","mina","tornado","poca"].includes(k.e)))v=Math.max(v*.7,longe(eu,al)<6?dn*.7:dn*.3);
+      if(k.fx=="shield")v+=15;if(s=="ult")v*=.95;
       op.push({v,slot:s,mira:m})}
   }
   if(podeUsar(eu,"s2")){const q=alcanceAvanco(eu);
@@ -516,14 +513,14 @@ function pensa(L,i,nivel){
       op.push({v:b+12+(aqui-risco2(al,eu,p,aqui))*.55-Math.abs(longe(p,al)-ideal)*5+Math.abs(longe(eu,al)-ideal)*5,slot:"s2",mira:p})}
   }
   for(const o of op)o.v=o.v*(1+(Math.random()*2-1)*n.erro)+Math.random()*4;
-  op.sort((a,b)=>b.v-a.v);const o=op[0];
+  op.sort((a,b)=>b.v-a.v);const o=op[0];if(!o)return null;
   if(o.slot!="s2"&&Math.random()<n.tonto)o.mira=mais(o.mira,gira({x:1,y:0},Math.random()*6.3),1+Math.random()*1.5);
   return o;
 }
 /** O rival mira onde você está: quanto disso ainda pega no lugar novo */
-function risco2(al,eu,p,aqui){if(!aqui)return 0;let r=0;for(const s of ["ataque","s1","s3","ult"])if(podeUsar(al,s)&&pega(forma(al,s,eu),p)>=0){const k=al.f.s[s];r=Math.max(r,k?k.d*(k.x||1):30)}return r}
+function risco2(al,eu,p,aqui){if(!aqui)return 0;let r=0;for(const s of ["s1","s3","ult"])if(podeUsar(al,s)&&pega(forma(al,s,eu),p)>=0){const k=al.f.s[s];r=Math.max(r,k.d*(k.x||1))}return r}
 // ---------- tela da luta
-const NOME_ACAO={ataque:"Ataque",s1:"Skill 1",s2:"Avanço",s3:"Skill 2",ult:"Ultimate"},TEMPO=12;
+const NOME_ACAO={s1:"Skill 1",s2:"Avanço",s3:"Skill 2",ult:"Ultimate"},TEMPO=15;
 const CHAO=[["Coliseu","#c79a62","#b98a52"],["Dojo","#a5713f","#966335"],["Floresta","#4f7a46","#466e3e"],["Olimpo","#c9cfe0","#b9c0d4"],["Atlântida","#3f86a0","#37798f"],["Submundo","#5a4668","#4f3d5c"],["Campo","#8b9a4e","#7d8c44"],["Laboratório","#6f8791","#637a84"]];
 let T=null; // a luta que está na tela
 const img={};const figura=(k,b)=>{if(!img[k]){img[k]=new Image;img[k].src="data:image/webp;base64,"+b}return img[k]};
@@ -543,7 +540,7 @@ function abreLuta(o){
   else if(o.tipo=="livre"){ele.forca=1.1;ele.casca=.9}
   const L=novaLuta(lutador(o.eu,LARG/2,ALT-2.9,meu),lutador(o.rival,LARG/2,2.9,ele));
   if(T)cancelAnimationFrame(T.raf);
-  T={o,L,sel:"ataque",mira:{x:LARG/2,y:2.9},fase:"escolhe",chao:sorte(CHAO),fila:[],fx:[],nums:[],vis:L.l.map(l=>({x:l.x,y:l.y,vida:l.vida,treme:0})),coisas:[],vel:o.tipo=="ia"?1:1,falta:TEMPO,ant:0,auto:o.tipo=="ia",msg:"Escolha um golpe e toque onde quer mirar"};
+  T={o,L,arr:null,mira:{x:LARG/2,y:2.9},fase:"escolhe",chao:sorte(CHAO),fila:[],fx:[],nums:[],vis:L.l.map(l=>({x:l.x,y:l.y,vida:l.vida,treme:0})),coisas:[],vel:o.tipo=="ia"?1:1,falta:TEMPO,ant:0,auto:o.tipo=="ia",msg:o.tipo=="ia"?"":"Arraste uma skill até a arena"};
   document.body.style.overflow="hidden";
   let d=$("luta");if(d)d.remove();
   d=el("section",{id:"luta",role:"dialog","aria-label":"Luta"},
@@ -551,8 +548,6 @@ function abreLuta(o){
     el("div",{class:"lt-meio"},el("canvas",{id:"lt-c"}),el("p",{id:"lt-msg",role:"status"})),
     el("div",{id:"lt-baixo"}));
   document.body.append(d);if(!(history.state&&history.state.luta))history.pushState({luta:1},"");   // o "voltar" do celular fecha a luta, não a página
-  const c=$("lt-c");const toca=e=>{if(!T||T.fase!="escolhe"||T.auto)return;const r=c.getBoundingClientRect(),k=T.esc;T.mira=dentro({x:(e.clientX-r.left-T.ox)/k,y:(e.clientY-r.top-T.oy)/k});T.mirou=true};
-  c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);toca(e)});c.addEventListener("pointermove",e=>{if(e.buttons)toca(e)});
   botoes();T.ant=performance.now();T.raf=requestAnimationFrame(quadro);if(T.auto)setTimeout(()=>T&&T.L==L&&joga(),700);
 }
 function barraDe(i){const l=T.L.l[i];return el("div",{class:"lt-b"},el("div",{class:"lt-n"},foto(l.id),el("b",{},l.f.n)),el("div",{class:"lt-v"},el("i",{id:"lt-v"+i}),el("span",{id:"lt-t"+i})),el("div",{class:"lt-u",title:"Ultimate"},el("i",{id:"lt-u"+i})),el("div",{class:"lt-s",id:"lt-s"+i}))}
@@ -568,23 +563,49 @@ function botoes(){
   if(T.fase=="fim")return;
   if(T.auto){b.replaceChildren(el("div",{class:"lt-ia"},...[1,2,4].map(v=>el("button",{"aria-pressed":String(T.vel==v),onclick:()=>{T.vel=v;botoes()}},v+"x"))));return}
   const esc=T.fase=="escolhe",preso=!!eu.st.Atordoado;
-  if(!podeUsar(eu,T.sel))T.sel="ataque";
-  const s=eu.f.s[T.sel],tx=preso?"Atordoado: você perde esta vez.":T.sel=="ataque"?(eu.f.at.t=="corpo"?"Golpe de perto, sem recarga.":"Tiro em linha reta, sem recarga."):s.tx;
   b.replaceChildren(
-    el("p",{class:"lt-tx"},el("b",{},(T.sel=="ataque"?eu.f.at.n:s.n)+". "),tx),
-    el("div",{class:"lt-sk"},...["ataque","s1","s2","s3","ult"].map(q=>{
-      const k=eu.f.s[q],ok=podeUsar(eu,q),cd=q!="ult"&&q!="ataque"&&eu.cd[q]>0?eu.cd[q]:0;
+    el("p",{class:"lt-tx",id:"lt-tx"}),
+    el("div",{class:"lt-tempo"},el("i",{id:"lt-r"})),
+    el("div",{class:"lt-sk"},...["s1","s2","s3","ult"].map(q=>{
+      const k=eu.f.s[q],ok=podeUsar(eu,q),cd=q!="ult"&&eu.cd[q]>0?eu.cd[q]:0;
       const falta=q=="ult"&&eu.carga<CHEIA?Math.floor(100*eu.carga/CHEIA)+"%":cd?cd+(cd>1?" rodadas":" rodada"):NOME_ACAO[q];
-      return el("button",{disabled:!ok||!esc,"aria-pressed":String(T.sel==q),"aria-label":(k?k.n:eu.f.at.n)+", "+falta,onclick:()=>{T.sel=q;if(!T.mirou)T.mira={x:L.l[1].x,y:L.l[1].y};botoes()}},
-        k?el("img",{src:"data:image/webp;base64,"+IC[k.i],alt:""}):foto(eu.id),el("small",{},falta))})),
-    el("button",{class:"forte lt-vai",disabled:!esc,onclick:joga},preso?"Passar a vez":"Atacar"));
-  b.querySelector(".lt-vai").append(el("i",{id:"lt-r"}));
+      const bt=el("button",{class:q=="ult"&&ok?"cheia":"","aria-disabled":String(!ok||!esc),"data-s":q,"aria-label":k.n+", "+falta,
+        onclick:e=>{if(e.detail==0&&ok&&T&&T.fase=="escolhe"&&!T.arr)joga({slot:q,mira:{x:L.l[1].x,y:L.l[1].y}})}},   // pelo teclado, lança no rival
+        el("img",{src:"data:image/webp;base64,"+IC[k.i],alt:"",draggable:"false"}),el("small",{},falta));
+      bt.addEventListener("pointerdown",e=>pegaSkill(e,q,bt));return bt;})));
+  explica();
+  if(esc&&preso){T.msg="Atordoado: você perde esta vez";setTimeout(()=>T&&T.L==L&&T.fase=="escolhe"&&joga(null),900)}
 }
-function joga(){
+function explica(q){
+  const p=$("lt-tx");if(!p)return;const s=q&&T.L.l[0].f.s[q];
+  p.replaceChildren(...(s?[el("b",{},s.n+". "),s.tx.replace("O próximo ataque","A próxima skill")]:[T.L.l[0].st.Atordoado?"":"Arraste a skill e solte para lançar. Voltar aos botões cancela."]));
+}
+/** Arrastar: o dedo sai do botão, a mira anda um pouco acima dele e soltar na arena lança */
+function pegaSkill(e,q,bt){
+  if(!T||T.arr||e.button)return;explica(q);
+  if(T.fase!="escolhe"||!podeUsar(T.L.l[0],q))return;
+  e.preventDefault();const meu=T,id=e.pointerId;bt.setPointerCapture(id);bt.classList.add("pega");if(navigator.vibrate)navigator.vibrate(10);
+  const fant=el("img",{class:"lt-fant",src:bt.querySelector("img").src,alt:""});$("luta").append(fant);
+  const a=T.arr={q,dentro:false,larga(){fant.remove();bt.classList.remove("pega");["pointermove","pointerup","pointercancel"].forEach(n=>bt.removeEventListener(n,trata));if(meu.arr==a)meu.arr=null}};
+  const anda=v=>{
+    const r=$("lt-c").getBoundingClientRect(),sobe=v.pointerType=="mouse"?0:cad((r.bottom-v.clientY)*.6,0,46),y=v.clientY-sobe;
+    a.dentro=v.clientY<r.bottom;meu.mira=dentro({x:(v.clientX-r.left-meu.ox)/meu.esc,y:(y-r.top-meu.oy)/meu.esc});
+    fant.style.transform=`translate(${v.clientX-26}px,${v.clientY-sobe-26}px)`;fant.hidden=a.dentro;
+  };
+  const trata=v=>{
+    if(v.pointerId!=id)return;if(T!=meu||meu.arr!=a)return a.larga();
+    if(v.type=="pointercancel")return a.larga();
+    anda(v);if(v.type=="pointermove")return;
+    const vai=a.dentro;a.larga();if(vai)joga({slot:q,mira:{...meu.mira}});
+  };
+  ["pointermove","pointerup","pointercancel"].forEach(n=>bt.addEventListener(n,trata));anda(e);
+}
+function joga(meu){
   if(!T||T.fase!="escolhe")return;
+  if(T.arr)T.arr.larga();
   const L=T.L,n=T.auto?2:T.o.nivel;
-  const meu=T.auto?pensa(L,0,2):{slot:T.sel,mira:{...T.mira}},dele=pensa(L,1,n);
-  T.fase="anima";T.fila=rodada(L,[meu,dele]);T.passo=0;T.mirou=false;botoes();proximo();
+  if(T.auto)meu=pensa(L,0,2);const dele=pensa(L,1,n);
+  T.fase="anima";T.fila=rodada(L,[meu,dele]);botoes();proximo();
 }
 const DURA={golpe:.62,anda:.26,num:.16,bum:.22,coisa:.2,tiro:.24,fim:.35};
 function proximo(){
@@ -624,7 +645,7 @@ function acabou(){
 function quadro(agora){
   if(!T)return;const dt=Math.min(.05,(agora-T.ant)/1000)*T.vel;T.ant=agora;
   if(T.fase=="anima"){T.t-=dt;let n=0;while(T&&T.fase=="anima"&&T.t<=0&&n++<8)proximo()}
-  else if(T.fase=="escolhe"&&!T.auto&&!document.hidden){T.falta-=dt;const r=$("lt-r");if(r)r.style.width=Math.max(0,100*T.falta/TEMPO)+"%";if(T.falta<=0)joga()}
+  else if(T.fase=="escolhe"&&!T.auto&&!document.hidden){T.falta-=dt;const r=$("lt-r");if(r)r.style.width=Math.max(0,100*T.falta/TEMPO)+"%";if(T.falta<=0){const a=T.arr;if(a&&a.dentro)joga({slot:a.q,mira:{...T.mira}});else{T.msg="O tempo acabou: você passou a vez";joga(null)}}}
   if(!T)return;
   for(const v of T.vis){v.treme=Math.max(0,v.treme-dt);if(v.vai){v.vai.t+=dt/.24;const u=Math.min(1,v.vai.t),s=1-(1-u)*(1-u);v.x=v.vai.de.x+(v.vai.para.x-v.vai.de.x)*s;v.y=v.vai.de.y+(v.vai.para.y-v.vai.de.y)*s;if(u>=1)v.vai=null}}
   T.fx.forEach(f=>f.t0+=dt);T.fx=T.fx.filter(f=>f.t0<f.dur);T.nums.forEach(n=>n.t+=dt);T.nums=T.nums.filter(n=>n.t<1.15);
@@ -651,12 +672,13 @@ function desenha(s){
       else if(o.eng){const f=figura("i"+o.ic,IC[o.ic]);if(f.complete&&f.width)x.drawImage(f,o.x-.33,o.y-.33,.66,.66)}else{x.fillStyle=o.cor;bola(x,o.x,o.y,.16+.04*Math.sin(s*8))}}
     else{const q=o.t=="aura"?T.vis[o.o]:o;x.globalAlpha=.32;x.fillStyle=o.cor;bola(x,q.x,q.y,o.r);x.globalAlpha=.9;x.strokeStyle=cor;x.lineWidth=.06;x.setLineDash([.3,.2]);x.lineDashOffset=semMov?0:-s;x.stroke();x.setLineDash([]);x.globalAlpha=1}
   }
-  if(T.fase=="escolhe"&&!T.auto&&!eu.st.Atordoado){ // a mira
-    const sh=forma(eu,T.sel,T.mira),k2=eu.f.s[T.sel],cor=k2?k2.c:"#ffd97a";
-    if(T.sel!="ataque"&&T.sel!="ult"&&k2.f=="circle"){x.strokeStyle="#ffffff55";x.lineWidth=.04;x.setLineDash([.2,.2]);x.beginPath();x.arc(eu.x,eu.y,k2.a,0,7);x.stroke();x.setLineDash([])}
-    area(x,sh,cor,.38,1);
+  if(T.fase=="escolhe"&&T.arr){ // a mira, enquanto arrasta
+    const sel=T.arr.q,k2=eu.f.s[sel],cor=k2.c;x.save();
+    if(k2.f=="circle"||sel=="s2"){x.strokeStyle="#ffffff55";x.lineWidth=.04;x.setLineDash([.2,.2]);x.beginPath();x.arc(eu.x,eu.y,sel=="s2"?alcanceAvanco(eu):k2.a,0,7);x.stroke();x.setLineDash([])}
+    if(T.arr.dentro){const sh=forma(eu,sel,T.mira);area(x,sh,cor,.42,1);
     if(sh.fim){x.globalAlpha=.5;x.fillStyle="#fff";bola(x,sh.fim.x,sh.fim.y,.42);x.globalAlpha=1}
-    x.strokeStyle="#fff";x.lineWidth=.06;x.beginPath();const p=T.mira;x.arc(p.x,p.y,.22,0,7);x.moveTo(p.x-.4,p.y);x.lineTo(p.x+.4,p.y);x.moveTo(p.x,p.y-.4);x.lineTo(p.x,p.y+.4);x.stroke();
+    x.strokeStyle="#fff";x.lineWidth=.06;x.beginPath();const p=T.mira;x.arc(p.x,p.y,.22,0,7);x.moveTo(p.x-.4,p.y);x.lineTo(p.x+.4,p.y);x.moveTo(p.x,p.y-.4);x.lineTo(p.x,p.y+.4);x.stroke();}
+    x.restore();
   }
   for(const f of T.fx){const u=f.t0/f.dur;
     if(f.t=="golpe"){if(u<.35)area(x,f.sh,f.cor,.25+u*.5,1);else golpe(x,f,(u-.35)/.65)}
