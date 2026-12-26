@@ -75,6 +75,17 @@ button:disabled{opacity:.5;cursor:default}
 .lt-ia{display:flex;gap:10px;justify-content:center;padding:10px 0}.lt-ia button{min-width:84px;min-height:46px}.lt-fim{text-align:center;font-size:18px;margin:0}
 @media(max-width:820px){.herois,.opcoes{grid-template-columns:repeat(2,1fr)}.trilha{grid-template-columns:repeat(4,1fr);row-gap:14px}.topo{grid-template-columns:1fr}.palco{height:300px}}
 @media(max-width:460px){main,header{padding-left:10px;padding-right:10px}.heroi{grid-template-columns:52px 1fr}.heroi img{width:56px;height:56px}.vai{margin-left:0;width:100%;justify-content:space-between}#quando{display:none}}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.porta{min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;padding:2px 6px}.porta strong{font:800 18px/1.2 Cinzel,serif;color:var(--ouro)}.porta.forte strong{color:#fff3dc}.porta small{font-size:13px;line-height:1.25;color:var(--fraco)}.porta.forte small{color:#ffe2b8}
+.quest .qs-topo{display:flex;align-items:center;gap:8px;width:100%;max-width:640px;margin:0 auto}.qs-her{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1}.qs-h{position:relative;border-width:8px;border-image:var(--m-painel) 20 fill/12px stretch;padding:0;min-height:52px;display:grid;place-items:center}.qs-h img{width:44px;height:44px;margin:-6px 0 -5px}.qs-h[aria-pressed=true]{border-image-source:var(--m-sel)}.qs-h>i{position:absolute;right:-4px;top:-5px;width:13px;height:13px;border-radius:50%;background:#ff4a30;border:2px solid #ffe2b8}
+.qs-nivel{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;width:100%;max-width:640px;margin:0 auto;font-size:14px}.qs-nivel b{color:var(--ouro)}.qs-nivel span{color:var(--fraco);font-variant-numeric:tabular-nums}.qs-nivel .barra{width:100%;height:9px;margin-top:3px;border-width:1px}.qs-nivel .barra i{transition:width .4s}
+#qs-acao{width:100%;max-width:640px;margin:0 auto}.qs-esp{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--ouro)}.qs-esp button{min-height:44px;border-width:11px;flex:none}
+.qs-obj{position:absolute;left:0;right:0;top:0;padding:5px 12px 14px;background:linear-gradient(#0f0b0ad0,#0f0b0a00);pointer-events:none;text-align:center;display:grid;gap:4px;justify-items:center}.qs-obj p{margin:0;font-size:14px;text-shadow:0 1px 3px #000}
+.qs-bv,.qs-pv{position:relative;width:min(100%,420px);height:20px;border:2px solid #a8844a;border-radius:4px;background:#0b0807;overflow:hidden}.qs-bv[hidden],.qs-pv[hidden]{display:none}.qs-bv i,.qs-pv i{display:block;height:100%;background:linear-gradient(#ff9a7a,#cf3421 50%,#8c1a10)}.qs-bv.escudo i{background:linear-gradient(#c8f0ff,#3a9ad0)}.qs-pv i{background:linear-gradient(#fff0b0,#e8a020);transition:width .1s}.qs-bv span,.qs-pv span{position:absolute;inset:0;font:800 12px/16px Nunito;text-shadow:0 1px 2px #000,0 0 3px #000}
+.qs-diz{position:absolute;left:8px;right:8px;bottom:12px;text-align:center;pointer-events:none;opacity:0;display:grid;gap:1px;text-shadow:0 2px 4px #000,0 0 10px #000}.qs-diz b{font:800 21px/1.15 Cinzel,serif}.qs-diz span{font-size:14px}.qs-diz.vai{animation:qsdiz 2.2s ease-out}@keyframes qsdiz{0%{opacity:0;transform:translateY(10px)}12%,75%{opacity:1;transform:none}100%{opacity:0}}
+.qs-furia{position:relative;height:14px;border:2px solid #6d5430;border-radius:5px;background:#0b0807;overflow:hidden}.qs-furia i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd97a,#ff8a2a)}.qs-furia.cheia{border-color:#ffd97a;box-shadow:0 0 12px #ff9a3a}
+.quest #lt-baixo{min-height:0}.quest .lt-sk button{position:relative;overflow:hidden;min-height:80px;touch-action:none}.qs-cd{position:absolute;inset:0;background:#0b0807c0;transform:scaleY(0);transform-origin:bottom;pointer-events:none}.quest .lt-sk small{position:relative}.quest .lt-sk .bate{animation:qsb .18s}@keyframes qsb{50%{transform:scale(.9);filter:brightness(1.6)}}
+.qs-par button{min-height:46px;border-width:12px;font-size:15px}
+.qs-fim{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#0f0b0ad0}.qs-fim{overflow:auto;background:#0f0b0ae6}.qs-fim p{margin:0;max-width:34ch}.qs-fim .par{width:100%;max-width:420px}.qs-sub{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:460px}.qs-sub>div{display:grid;justify-items:center;align-content:start;gap:1px;padding:6px 2px;border:1px solid #a8844a;border-radius:8px;background:#1b120dd0}.qs-sub img{width:48px;height:48px}.qs-sub b{color:#9df0b0;font-size:14px}.qs-sub small{font-size:12px;line-height:1.25;color:var(--fraco)}.qs-sub .xp{color:#9ad4ff}.qs-sub .par1{color:#ffb060}.qs-evo{overflow:auto;justify-content:flex-start;background:#0f0b0af2}.qs-evo .opcoes{width:100%;max-width:640px}
 </style></head><body>
 <header id="cab" hidden><h1>MythicEra</h1><div class="vai"><span id="saldo"></span><span id="quando"></span><button class="leve" id="sai">Sair</button></div></header>
 <main id="m"></main>
@@ -165,7 +176,7 @@ function converte(d){
 // O jogo grava "aberto" a cada minuto. Se caiu sem avisar, vale como fechado depois de 2 minutos e meio.
 const aberto=s=>!!s.dados.aberto&&Date.now()-new Date(s.atualizado)<150000;
 async function atualiza(){
-  if(!sessao||lendo||ocupado)return;lendo=true;
+  if(!sessao||lendo||ocupado||salvaQ||T&&T.quest)return;lendo=true;
   try{const n=await busca();if(n&&!ocupado){
     save=n;if(aviso&&aviso.rede)aviso=null}}
   catch(e){aviso={t:"Sem conexão com o save. Tento de novo sozinho.",c:"ruim",rede:true}}
@@ -182,7 +193,7 @@ async function faz(acao){
       save=s;if(aberto(s))break;
       const d=structuredClone(s.dados),p=d.painel;passa(d);
       const tx=acao(d);if(!tx){diz("Isso já mudou. Veja como ele está agora.","");break}
-      d.painel={rev:p?p.rev:s.rev};d.aberto=false;if(d.ids100)lembra(d);
+      d.painel={rev:p?p.rev:s.rev,g:p&&p.g};d.aberto=false;if(d.ids100)lembra(d);
       const [c,j]=await pede("PATCH",`/rest/v1/saves?select=dados,rev,atualizado&user_id=eq.${sessao.uid}&rev=eq.${s.rev}`,{dados:d,rev:s.rev+1},true);
       if(c!=200)throw 0;
       if(j&&j.length){save=j[0];feito=tx;diz(tx,"bom");break}
@@ -201,7 +212,8 @@ function segundos(n){
 }
 const limite=h=>Math.min(250*(h.guardioes+1)-1,MAX);
 const melhoria=(d,i)=>+((d.cofre.melhorias||{})[i]||0);
-function ritmo(h,d=save.dados){const f=H[h.id];return (1+.1*h.ren)*(f.r=="ar"?1.1:1)*(1+.02*melhoria(d,"mestre"))*(1+(f.x||0)/100)}
+function ritmo(h,d=save.dados){const f=H[h.id];return (1+.1*h.ren)*(f.r=="ar"?1.1:1)*(1+.02*melhoria(d,"mestre"))*(1+(f.x||0)/100)*daGuilda(d)}
+function daGuilda(d){const g=d.social&&d.social.guilda;if(!g||!g.cod||+(g.sem||0)!=q_semana())return 1;let s=+g.eu||0;for(const c in g.m||{})s+=+g.m[c].p||0;return 1+.02*([0,10,40,100,200,400].filter(m=>s>=m).length-1)}
 function anda(h,seg){ // devolve quanto andou de verdade: parado no guardião, nada
   h.seg+=seg;
   while(h.nivel<limite(h)&&h.seg>=segundos(h.nivel)){h.seg-=segundos(h.nivel);h.nivel++}
@@ -212,10 +224,10 @@ function basico(d){
   const c=d.cofre;c.melhor=Math.max(c.melhor||1,...Object.values(d.herois).map(h=>h.nivel));
   return GANHO.filter(x=>c.melhor>=x[0]).pop()[1];
 }
-function passa(d){ // o tempo desde o último save, para os 4 heróis e o ouro
+function passa(d,quest=false){ // o tempo desde o último save, para os 4 heróis e o ouro
   const agora=Date.now()/1000,t=Math.min(Math.max(agora-d.visto,0),86400+14400*melhoria(d,"armazem"));
   d.visto=Math.max(agora,d.visto);
-  const a=d.herois[d.ativo],foi=H[a.id]?anda(a,t*ritmo(a,d)):0; // os outros andam 10% do que o principal andou
+  const a=d.herois[d.ativo],foi=H[a.id]?anda(a,t*ritmo(a,d)*(1+(quest&&t<60?bonusAberto(d):0))):0; // os outros andam 10% do que o principal andou
   for(const b in d.herois)if(b!=d.ativo&&H[d.herois[b].id])anda(d.herois[b],foi*.1);
   d.cofre.ouro=+d.cofre.ouro+basico(d)*(1+.05*melhoria(d,"bolsa"))*t/60;
   return d;
@@ -254,7 +266,7 @@ function estado(h,b){
 // ---------- tela
 // os modelos, as arenas e o motor 3D moram ao lado da página; o painel do PC busca no endereço do celular
 const BASE=LOCAL&&!window.TESTE3D?"https://rfcalderaro.github.io/mythicera-painel/":"",BASE3D=BASE+"3d/";
-let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798291537";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
+let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798300496";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
 const prazo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error("demorou")),ms))]);
 document.documentElement.style.setProperty("--cena",`url("${new URL(BASE3D+"a_coliseu.webp",location.href)}")`);
 const foto=id=>el("img",{src:"data:image/webp;base64,"+H[id].i,alt:""});
@@ -280,10 +292,10 @@ function pinta(){
   const bs=BASES.filter(b=>save.dados.herois[b]&&H[save.dados.herois[b].id]);if(!bs.includes(sel))sel=save.dados.ativo;
   // só refaz a tela quando algo muda, para não atrapalhar o clique nem o foco
   const hs=Object.fromEntries(bs.map(b=>[b,v.herois[b]]));
-  const chave=JSON.stringify([hs,sel,aviso,ocupado,pc,certeza,save.dados.ativo].concat(Math.floor(Date.now()/30000)),(k,v)=>k=="seg"?Math.floor(v):v);
+  const chave=JSON.stringify([hs,sel,aviso,ocupado,pc,certeza,save.dados.ativo].concat(Math.floor(Date.now()/30000),q_bloco(),bossFeito()),(k,v)=>k=="seg"?Math.floor(v):v);
   if(chave==escopo)return;escopo=chave;
   const foco=document.activeElement&&document.activeElement.dataset.f;
-  m.replaceChildren(...[topo,pc?el("p",{class:"aviso forte",role:"status"},"O jogo está aberto no PC. Feche o jogo para usar o painel."):null,el("div",{class:"herois"},...bs.map(b=>{const h=hs[b],f=H[h.id];
+  m.replaceChildren(...[topo,pc?el("p",{class:"aviso forte",role:"status"},"O jogo está aberto no PC. Feche o jogo para usar o painel."):null,portas(pc),el("div",{class:"herois"},...bs.map(b=>{const h=hs[b],f=H[h.id];
     return el("button",{class:"heroi","data-f":"h"+b,"aria-pressed":String(b==sel),onclick:()=>{sel=b;certeza="";aviso=null;pinta()}},foto(h.id),el("strong",{},f.n),el("span",{},`Tier ${f.t}${h.ren?" +"+h.ren:""}, nível ${h.nivel}`),el("span",{class:"st"},estado(h,b)||(save.dados.ativo==b?"Na quest agora":"Treinando")))})),ficha(sel,hs[sel],pc)].filter(Boolean));
   if(foco){const e=m.querySelector(`[data-f="${foco}"]`);if(e)e.focus()}
 }
@@ -540,8 +552,10 @@ function move(L,i,p){const l=L.l[i],de={x:l.x,y:l.y},o=L.l[1-i];p=dentro(p);
   if(longe(p,o)<.95){const d=longe(p,o)<.05?rumo(o,de):rumo(o,p);p=dentro(mais(o,d,.95));if(longe(p,o)<.9)p=dentro(mais(o,rumo(o,{x:LARG/2,y:ALT/2}),.95))}
   l.x=p.x;l.y=p.y;ev(L,"anda",{i,de,para:p});}
 
+/** Confusão e Silêncio sempre dão para desviar: a skill não persegue, e quem começou a rodada atordoado não pega */
+const MENTAL=["Confusão","Silêncio"],mental=(l,slot)=>MENTAL.includes(slot=="s1"?l.f.s.s1.ex:slot=="s3"?l.f.st:"");
 function rodada(L,planos){
-  L.ev=[];const l=L.l;
+  L.ev=[];const l=L.l;l.forEach(x=>x.preso=!!x.st.Atordoado);
   planos=planos.map((pl,i)=>{
     const eu=l[i];if(!pl||!podeUsar(eu,pl.slot)){if(eu.st.Atordoado)num(L,i,"Perdeu a vez",COR_ST.Atordoado);return null}
     let m={...pl.mira},d=rumo(eu,m),q=longe(eu,m);
@@ -564,7 +578,7 @@ function rodada(L,planos){
   const gs=planos.map((pl,i)=>{
     if(!pl||pl.slot=="s2")return null;
     const s=l[i].f.s[pl.slot],al=l[1-i];let m=pl.mira;
-    if(["marca","corrente","ricochete","teleporte","tornado","salto","chuva","clones","prisao"].includes(s.e)&&s.f=="circle"&&longe(m,al)<(s.e=="marca"?3:1.8)&&!al.st.Invisível)m={x:al.x,y:al.y};      // estas perseguem quem está perto da mira
+    if(["marca","corrente","ricochete","teleporte","tornado","salto","chuva","clones","prisao"].includes(s.e)&&s.f=="circle"&&!mental(l[i],pl.slot)&&longe(m,al)<(s.e=="marca"?3:1.8)&&!al.st.Invisível)m={x:al.x,y:al.y};      // estas perseguem quem está perto da mira
     return {slot:pl.slot,s,mira:m,sh:forma(l[i],pl.slot,m)};
   });
   const alvo=l.map(x=>({x:x.x,y:x.y}));
@@ -620,8 +634,8 @@ function solta(L,i,g,onde){
   const t=pega(sh,onde);if(t<0)return;
   let p=pct*parte*(1-.35*t);if(s.fx=="execute"&&al.vida<al.max*.4)p*=1.6;
   const d=acerta(L,i,p,slot);if(!d||al.vida<=0)return;
-  if(slot=="s1"){aflige(L,1-i,"Atordoado",1);if(s.ex)aflige(L,1-i,s.ex,1)}
-  else if(slot=="s3")aflige(L,1-i,eu.f.st,eu.f.stt>=5?2:1);
+  if(slot=="s1"){aflige(L,1-i,"Atordoado",1);if(s.ex&&!(al.preso&&MENTAL.includes(s.ex)))aflige(L,1-i,s.ex,1)}
+  else if(slot=="s3"&&!(al.preso&&MENTAL.includes(eu.f.st)))aflige(L,1-i,eu.f.st,eu.f.stt>=5?2:1);
   switch(s.fx){
     case"push":move(L,1-i,mais(al,rumo(eu,al),2.6*(slot=="ult"?1:.7)));break;
     case"pull":move(L,1-i,mais(al,rumo(al,eu),Math.min(2.4,Math.max(0,longe(al,eu)-1))));break;
@@ -716,7 +730,7 @@ function saiLuta(){
 }
 function larga3d(){cancelAnimationFrame(T.raf);if(T.g3){T.g3.acaba();T.g3=null}}
 function fechaLuta(){if(T)larga3d();T=null;palco=null;const d=$("luta");if(d)d.remove();document.body.style.overflow="";escopo="";pinta();if(history.state&&history.state.luta)history.back()}
-addEventListener("popstate",()=>{if(T)fechaLuta()});
+addEventListener("popstate",()=>{if(T)T.quest?fechaQuest():fechaLuta()});
 function botoes(){
   const L=T.L,eu=L.l[0],b=$("lt-baixo");
   L.l.forEach((l,i)=>{$("lt-u"+i).style.width=100*l.carga/CHEIA+"%";$("lt-s"+i).replaceChildren(...Object.keys(l.st).map(s=>el("span",{style:"color:"+COR_ST[s],title:DIZ_ST[s]||""},s)))});
@@ -1026,6 +1040,504 @@ function golpe(x,f,u,alto){
   }
   x.globalAlpha=1;
 }
+// ---------- quest e boss mundial no celular: as mesmas regras do PC (masmorra.gd, grupo.gd, fases.gd e social.gd), em tempo real.
+// Aqui só tem conta, sem tela: q_passo(Q,dt) anda o tempo e deixa em Q.ev o que aconteceu. Medidas em passos, como na luta.
+const Q_TEMAS={
+  catacumba:{n:"Catacumbas",chefe:"rei_ossos",m:["esqueleto","morto_veloz","necromante","carrasco"],cor:"#ff8a34",runa:"#2af07a",faixa:0,luz:"#ffe0c0"},
+  gelo:{n:"Caverna de Gelo",chefe:"rainha_gelo",m:["gelado","lobo_neve","bruxa_gelo","gigante_gelo"],cor:"#3a9aff",runa:"#3ab0ff",faixa:0,luz:"#c0dcff"},
+  vulcao:{n:"Coração do Vulcão",chefe:"senhor_brasa",m:["demonio","diabrete","piromante","golem_lava"],cor:"#ff5a14",runa:"#ff4a0a",faixa:1,luz:"#ffb898"},
+  floresta:{n:"Mata Encantada",chefe:"guardiao_mata",m:["homem_folha","raposa_ma","dama_cogumelo","ent"],cor:"#8fd13a",runa:"#5af03a",faixa:0,luz:"#e4ffd8"},
+  templo:{n:"Templo do Sol",chefe:"farao",m:["mumia","escaravelho","sacerdote","guarda_serpente"],cor:"#ffb868",runa:"#ffb020",faixa:1,luz:"#ffe8cc"},
+  oficina:{n:"Oficina Perdida",chefe:"automato",m:["lata","zangao","torre_viva","caldeira"],cor:"#ff9a40",runa:"#1ac8f0",faixa:1,luz:"#ffe0b8"}};
+const Q_MUNDIAIS={"m_kraken": {"modelo": "kraken", "tema": "gelo", "nome": "Kraken das Profundezas", "frase": "Os tentáculos saem do chão!", "el": "agua", "tam": 2.7, "cor": "#a8d0ff", "golpes": [["tentaculos", "tentaculo#a8404e", 7], ["onda", "p_onda", 0], ["aneis", "", 3], ["tornados", "agua", 3]]}, "m_dragao": {"modelo": "dragao_de_fogo", "tema": "vulcao", "nome": "Dragão do Vulcão", "frase": "O sopro dele varre a arena!", "el": "fogo", "tam": 2.7, "cor": "#ffffff", "golpes": [["sopro", "fogo", 1], ["chuva", "p_rocha", 12], ["salto", "", 4.6], ["cruz", "p_chama", 4]]}, "m_cthulhu": {"modelo": "cthulhu", "tema": "catacumba", "nome": "Cthulhu Desperto", "frase": "Não olhe nos olhos dele!", "el": "mente", "tam": 2.7, "cor": "#c8ffe0", "golpes": [["raio", "mente", 1], ["tentaculos", "tentaculo#2f8a62", 9], ["espiral", "mente", 3], ["crias", "", 4]]}, "m_hidra": {"modelo": "hidra_de_lerna", "tema": "floresta", "nome": "Hidra do Pântano", "frase": "Três sopros de veneno ao mesmo tempo!", "el": "veneno", "tam": 2.7, "cor": "#e4ffd0", "golpes": [["sopro", "veneno", 3], ["chuva", "serpente", 10], ["pocas", "veneno", 6], ["tentaculos", "serpente", 6]]}, "m_cerbero": {"modelo": "cerbero", "tema": "catacumba", "nome": "Cérbero, Fera do Submundo", "frase": "Ele ataca correndo, três vezes seguidas!", "el": "fogo", "tam": 2.7, "cor": "#ffc8b0", "golpes": [["investida", "fogo", 3], ["sopro", "fogo", 3], ["aneis", "", 3], ["crias", "", 4]]}, "m_rex": {"modelo": "tiranossauro", "tema": "floresta", "nome": "Tirano Ancestral", "frase": "Cada pisada dele racha o chão!", "el": "pedra", "tam": 2.5, "cor": "#ffffff", "golpes": [["investida", "pedra", 2], ["salto", "", 5.2], ["chuva", "p_rocha", 10], ["aneis", "", 2]]}, "m_golem": {"modelo": "golem", "tema": "oficina", "nome": "Golem Colossal", "frase": "Os blocos caem do teto!", "el": "metal", "tam": 2.7, "cor": "#d8e4ff", "golpes": [["salto", "", 5.0], ["cruz", "p_bloco", 8], ["onda", "engrenagem", 0], ["chuva", "p_bloco", 10]]}, "m_cronos": {"modelo": "cronos", "tema": "oficina", "nome": "Cronos, Senhor do Tempo", "frase": "O tempo gira em volta dele!", "el": "ouro", "tam": 2.9, "cor": "#ffffff", "golpes": [["espiral", "ouro", 4], ["raio", "ouro", 2], ["aneis", "", 4], ["cruz", "engrenagem", 8]]}, "m_esfinge": {"modelo": "esfinge", "tema": "templo", "nome": "Esfinge Eterna", "frase": "As tempestades de areia perseguem vocês!", "el": "areia", "tam": 2.9, "cor": "#ffffff", "golpes": [["tornados", "areia", 4], ["cruz", "piramide", 8], ["raio", "luz", 1], ["chuva", "piramide", 10]]}, "m_medusa": {"modelo": "medusa", "tema": "templo", "nome": "Medusa, a Górgona", "frase": "O olhar dela vira gente em pedra!", "el": "veneno", "tam": 2.9, "cor": "#ffffff", "golpes": [["raio", "veneno", 2], ["tentaculos", "serpente", 8], ["espiral", "veneno", 3], ["crias", "", 4]]}, "m_fenix": {"modelo": "fenix", "tema": "vulcao", "nome": "Fênix Imortal", "frase": "Tornados de fogo por todo lado!", "el": "fogo", "tam": 2.7, "cor": "#fff0d0", "golpes": [["tornados", "fogo", 4], ["espiral", "fogo", 4], ["aneis", "", 4], ["pocas", "fogo", 7]]}, "m_yeti": {"modelo": "yeti", "tema": "gelo", "nome": "Yeti da Avalanche", "frase": "A avalanche vem do fundo da caverna!", "el": "gelo", "tam": 2.6, "cor": "#d8f0ff", "golpes": [["onda", "p_gelo", 0], ["salto", "", 4.8], ["chuva", "p_gelo", 12], ["investida", "gelo", 2]]}};             // de mundiais.gd: corpo, tema, nome, frase, elemento, tamanho, cor e golpes
+const Q_EL={agua:"#4ab4f0",fogo:"#ff7a2a",mente:"#c060ff",veneno:"#8fd13a",pedra:"#d0a070",metal:"#a8c8f0",ouro:"#ffd23a",areia:"#e0bc78",luz:"#fff0a0",gelo:"#8ed8ff"};
+const Q_TIPOS={corpo:{vida:110,vel:3.7,alc:2.4,pre:.5,pausa:1.3,e:.92},veloz:{vida:55,vel:5.6,alc:2,pre:.32,pausa:1,e:.74},tiro:{vida:70,vel:3.3,alc:11,pre:.55,pausa:1.9,e:.88},bruto:{vida:230,vel:2.5,alc:3.4,pre:.95,pausa:1.9,e:1.32}};
+const Q_DIZ={entrada:"Vença os monstros da entrada",luta:"Vença os monstros",cristais:"Quebrem os cristais",defende:"Defendam o cristal",escolta:"Levem a carroça até o fim",elite:"Vençam o campeão",resiste:"Resistam",tesouro:"Vença os guardas do tesouro",chefe:"Vença o chefe"};
+const Q_XP={monstro:1.5,bau:15,chefe:25,skill:3,cristal:3},Q_SKILLS_BAU=12,Q_RECARGA={s1:2.3,s2:1.6,s3:4.6},Q_VIDA=3.4;   // Q_VIDA acerta a duração com a medida no PC
+const Q_BLOCO=1800,Q_PARADO=400,Q_RAPIDO=180,Q_FURIA={ataque:.26,s1:.3,s2:.12,s3:.3,ult:.6},Q_DESAFIO={ataque:2,s1:5,s2:2,s3:5,ult:10};
+const Q_CX=5,Q_CY=6,q_acaso=(a,b)=>a+Math.random()*(b-a);
+const q_cabe=p=>{let x=cad(p.x,.1,9.9),y=cad(p.y,-1,13);const c=Math.abs(x-5)+Math.abs(y-6)-10.6;if(c>0){x-=Math.sign(x-5)*c/2;y-=Math.sign(y-6)*c/2}return {x,y}};
+
+// ---- o sorteio do Godot (PCG32), para o boss de cada meia hora ser o mesmo do PC
+function q_pcg(semente){
+  const M=(1n<<64n)-1n,inc=((1442695040888963407n<<1n)|1n)&M;let s=0n;
+  const r=()=>{const o=s;s=(o*6364136223846793005n+inc)&M;const x=Number((((o>>18n)^o)>>27n)&0xffffffffn),g=Number(o>>59n);return ((x>>>g)|(x<<((32-g)&31)))>>>0};
+  r();s=(s+BigInt(semente))&M;r();return r;
+}
+function q_ordem(ciclo,olha=true){
+  const l=Object.keys(Q_MUNDIAIS).sort(),r=q_pcg(7919+ciclo*104729);
+  for(let i=l.length-1;i>0;i--){const j=r()%(i+1);[l[i],l[j]]=[l[j],l[i]]}
+  if(olha&&q_ordem(ciclo-1,false).at(-1)==l[0])l.splice(1,0,l.shift());
+  return l;
+}
+const q_bloco=()=>Math.floor(Date.now()/1000/Q_BLOCO),q_boss=(b=q_bloco())=>q_ordem(Math.floor(b/12))[b%12],q_falta=()=>(q_bloco()+1)*Q_BLOCO-Date.now()/1000;
+
+// ---- começo
+function q_heroi(id,ren,ia,x,y){
+  const l=lutador(id,x,y,{ren}),t=l.f.t;
+  return Object.assign(l,{ia,ang:Math.PI,forca:.9*(1+.12*t)*(1+.01*ren)*(l.f.aj||1),cd:{s1:ia?q_acaso(0,2):0,s2:0,s3:ia?q_acaso(1,4):0},carga:0,golpeT:q_acaso(.2,.9),skillT:ia?q_acaso(1,3):1.5,manual:null,manT:0,preso:0,toqueT:q_acaso(.3,1.2),quer:0});
+}
+const Q_POSTO=[[0,0],[-1.5,.7],[1.5,.7],[-.9,1.9],[.9,1.9]];
+/** o: {tema, ids:[eu,4 da IA], ren, boss:null|{b,id,p}} */
+function novaQuest(o){
+  const Q={quest:true,mundial:!!o.boss,tema:o.tema,k:Q_TEMAS[o.tema],l:[],m:[],ev:[],feitas:0,n:-1,estado:"anda",t:0,impeto:0,prova:null,fase:1,volta:24,vezes:0,baus:[],alvos:[],guard:null,avisos:[],noBau:0,skills:0,golpes:0,combo:0,comboT:0,xpT:0,xpJ:0,clica:0,boss:o.boss||null,tempo:0,ganhou:{xp:0,ouro:0,tokens:0}};
+  Q.salas=Q.mundial?["chefe"]:["entrada","luta",sorte(["defende","escolta","cristais"]),sorte(["resiste","tesouro"]),"elite","chefe"];
+  Q.l=o.ids.map((id,i)=>q_heroi(id,i?o.ren:o.ren,i>0,Q_CX+Q_POSTO[i][0],13.6+Q_POSTO[i][1]));Q.tier=Q.l.reduce((s,h)=>s+h.f.t,0)/Q.l.length;
+  q_entra(Q);return Q;
+}
+const q_ev=(Q,t,o={})=>Q.ev.push({t,...o}),q_diz=(Q,a,b,cor)=>q_ev(Q,"diz",{a,b,cor}),q_conta=(Q,k,n=1)=>q_ev(Q,"conta",{k,n});
+function q_xp(Q,s,p){const v=Q.mundial?1:1+Q.impeto;s*=v;Q.ganhou.xp+=s;q_ev(Q,"xp",{s,p})}
+/** A próxima sala: o grupo aparece na porta de baixo e corre até o meio */
+function q_entra(Q){
+  Q.n++;Q.tipo=Q.salas[Q.n];Q.estado="anda";Q.t=0;Q.m=[];Q.alvos=[];Q.baus=[];Q.guard=null;Q.avisos=[];Q.prova=null;Q.perigoT=3.5;Q.nasceT=2;Q.ondas=Q.tipo=="luta"?2:1;Q.tempoSala=Q.tipo=="defende"?30:24;
+  Q.l.forEach((h,i)=>{h.x=Q_CX+Q_POSTO[i][0]*.8;h.y=14.2+Q_POSTO[i][1];h.ang=Math.PI});q_ev(Q,"sala",{n:Q.n});
+}
+function q_novo(Q,id,p,o={}){
+  const w=Q.mundial&&o.chefe,tipo=o.chefe?"chefe":Object.keys(Q_TIPOS)[[0,1,2,3].find(i=>Q.k.m[i]==id)??0],nm=Q_MONS[id]||{},tp=nm.t||tipo,k=Q_TIPOS[tp]||{vida:1000,vel:w?1.6:2.6,alc:3.4,pre:.8,pausa:1.6,e:1.55};
+  const v=k.vida*(o.chefe?5:o.elite?8:1.5)*(1+.06*Q.tier)*Q_VIDA;
+  const m={id,tp,k,chefe:!!o.chefe,elite:!!o.elite,w,x:p.x,y:p.y,vida:v,max:v,ang:0,nasce:0,pausa:q_acaso(.3,1.2),preso:0,tonto:0,atk:null,treme:0,chave:Math.random()};
+  Q.m.push(m);q_ev(Q,"nasce",{m});return m;
+}
+function q_onda(Q,l){for(const i of l){let p;for(let t=0;t<20;t++){p=q_cabe({x:q_acaso(.6,9.4),y:q_acaso(-.3,9)});if(longe(p,Q.l[0])>3)break}q_novo(Q,Q.k.m[i],p)}}
+function q_comeca(Q){
+  Q.estado="luta";
+  switch(Q.tipo){
+    case"entrada":q_onda(Q,[0,1,0,1,0,2]);break;
+    case"luta":q_onda(Q,[0,0,1,2,1,0,1,3]);break;
+    case"tesouro":q_onda(Q,[3,3,3,2,2]);break;
+    case"elite":q_novo(Q,Q.k.m[3],{x:5,y:3},{elite:true});q_onda(Q,[0,1,2,1]);q_diz(Q,"Campeão!",Q_MONS[Q.k.m[3]].n,"#ffb03a");break;
+    case"defende":case"escolta":Q.guard={tipo:Q.tipo=="defende"?"cristal":"carroca",x:5,y:Q.tipo=="defende"?6:11,vida:1500,max:1500,parado:""};q_onda(Q,[0,1,1]);q_diz(Q,Q.tipo=="defende"?"Defendam o cristal!":"Escoltem a carroça!",Q.tipo=="defende"?"Se ele aguentar, tem baú de bônus":"Use as skills para empurrar","#ffcf7a");break;
+    case"cristais":for(let i=0;i<5;i++){const g=i*1.257+Math.random()*.5;Q.alvos.push({...q_cabe({x:5+Math.sin(g)*3.5,y:5.6+Math.cos(g)*4.6}),vida:520*Q_VIDA,max:520*Q_VIDA,cristal:true,chave:Math.random()})}
+    case"resiste":q_onda(Q,[0,1,1,0]);q_diz(Q,Q.tipo=="resiste"?"Resistam!":"Quebrem os cristais!","","#ffcf7a");break;
+    case"chefe":{const w=Q.boss&&Q_MUNDIAIS[Q.boss.id];Q.chefe=q_novo(Q,w?w.modelo:Q.k.chefe,{x:5,y:3},{chefe:true});Q.fase=1;q_diz(Q,w?w.nome:Q_MONS[Q.k.chefe].n,w?w.frase:"Chefe: "+Q.k.n,"#ff8a6a")}
+  }
+}
+const q_vivos=Q=>Q.m.filter(m=>m.vida>0&&m.nasce>=1);
+const q_furia=Q=>Q.impeto;
+
+// ---- quem bate em quem
+function q_fere(Q,m,pct,h,forte){
+  if(m.vida<=0)return;m.treme=.12;
+  if(Q.prova&&m.chefe&&!Q.mundial&&Q.prova.tipo=="escudo")Q.prova.falta=Math.max(0,Q.prova.falta-.35);
+  if(m.blindado||m.w)return;
+  const d=2.5*pct*h.forca*(1+.7*Q.impeto)*(m.tonto>0?1.3:1);m.vida-=d;if(!h.ia||forte)q_ev(Q,"dano",{m,d:Math.round(d),g:forte&&!h.ia});
+  if(m.vida<=0)m.cristal?q_quebrou(Q,m):q_morreu(Q,m);
+}
+function q_quebrou(Q,c){q_xp(Q,Q_XP.cristal,c);q_ev(Q,"quebra",{p:c,cor:Q.k.runa})}
+function q_morreu(Q,m){m.vida=0;q_conta(Q,"monstro");q_ev(Q,"morre",{m});q_xp(Q,m.chefe?Q_XP.chefe:Q_XP.monstro*(m.elite?6:1),m)}
+/** O herói i solta uma skill na direção do alvo. Devolve se saiu */
+function q_usa(Q,i,slot){
+  const h=Q.l[i];if(h.preso>0||(slot=="ult"?h.carga<1:h.cd[slot]>0)||Q.estado=="fim")return false;
+  const al=q_alvo(Q,h),s=h.f.s[slot],mira=al?{x:al.x,y:al.y}:mais(h,{x:Math.sin(h.ang),y:Math.cos(h.ang)},3),sh=forma(h,slot,mira),pct=s.d*(s.x||1);
+  if(slot=="ult")h.carga=0;else h.cd[slot]=Q_RECARGA[slot]*(i?1.6:1);
+  h.preso=slot=="ult"?.9:.6;h.ang=Math.atan2(mira.x-h.x,mira.y-h.y);h.carga=Math.min(1,h.carga+(slot=="ult"?0:.07));
+  q_ev(Q,"golpe",{i,slot,sh,nome:s.n,cor:slot=="s2"?h.f.c:s.c,e:slot=="s2"?"":s.e});
+  Q.espera=Q.espera||[];Q.espera.push({t:slot=="s2"?.12:.32,f:()=>{for(const m of [...q_vivos(Q),...Q.alvos.filter(a=>a.vida>0)]){const r=pega(sh,m,m.chefe?1.3:.5);if(r>=0)q_fere(Q,m,pct*(1-.35*r),h,true)}}});
+  if(sh.fim){h.vai={de:{x:h.x,y:h.y},para:q_cabe(sh.fim),t:0}}
+  if(!i){
+    if(Q.mundial)q_bateu(Q,slot);
+    else{
+      Q.impeto=Math.min(1,Q.impeto+.28);q_toque(Q,2);Q.skills++;q_conta(Q,"skill");q_xp(Q,Q_XP.skill,h);
+      if(++Q.noBau>=Q_SKILLS_BAU){Q.noBau=0;Q.baus.push({...q_cabe({x:h.x+q_acaso(-1.2,1.2),y:h.y+1.1}),bonus:true,t:0});q_diz(Q,"Baú de bônus!","Você ganhou por usar as skills","#ffd25e")}
+    }
+  }
+  return true;
+}
+/** No boss mundial, cada golpe meu que sai enche a fúria */
+function q_bateu(Q,slot){
+  if(!Q.chefe||Q.chefe.vida<=0||Q.estado!="luta")return;
+  Q.golpes++;Q.impeto=Math.min(1,Q.impeto+Q_FURIA[slot]);q_toque(Q,Q_DESAFIO[slot]);Q.combo++;Q.comboT=2.6;Q.chefe.treme=.12;
+  q_ev(Q,"dano",{m:Q.chefe,d:Math.round(q_acaso(90,160)*(slot=="ataque"?1:2.5)*(1+Q.impeto*2)),g:slot!="ataque"});
+}
+function q_toque(Q,f){if(Q.prova)Q.prova.falta=Math.max(0,Q.prova.falta-f);if(Q.guard&&Q.guard.tipo=="carroca"&&!Q.guard.parado)Q.guard.y-=.05*f/1.6}
+function q_alvo(Q,h){
+  let r=null,p=1e9;
+  if(Q.tipo=="cristais")for(const c of Q.alvos)if(c.vida>0){const d=longe(h,c);if(d<p){p=d;r=c}}
+  if(r){const pe=q_vivos(Q).find(m=>longe(m,h)<2);return pe||r}
+  for(const m of q_vivos(Q)){let d=longe(h,m)-(m.chefe?1.8:0);if(h.ia)for(const o of Q.l)if(o!=h&&o.alvo==m)d+=1;if(d<p){p=d;r=m}}
+  return r;
+}
+function q_ataca(Q,i,al){
+  const h=Q.l[i],a=h.f.at,corpo=a.t=="corpo";h.combo=((h.combo||0)+1)%3;h.preso=.3;h.golpeT=1.1+.35;h.ang=Math.atan2(al.x-h.x,al.y-h.y);h.carga=Math.min(1,h.carga+.035);
+  q_ev(Q,"ataque",{i,corpo,de:{x:h.x,y:h.y},para:{x:al.x,y:al.y},cor:h.f.c});
+  Q.espera=Q.espera||[];Q.espera.push({t:.22,f:()=>q_fere(Q,al,a.d[h.combo%a.d.length],h,false)});
+}
+function q_heroiAnda(Q,i,dt){
+  const h=Q.l[i],vel=3.4*(1+.3*Q.impeto);for(const s in h.cd)h.cd[s]=Math.max(0,h.cd[s]-dt);h.carga=Math.min(1,h.carga+dt*.012);
+  h.golpeT-=dt*(1+Q.impeto);h.skillT-=dt*(1+Q.impeto);h.preso-=dt;h.corre=false;h.quer-=dt;
+  if(h.ia&&Q.estado=="luta"){h.toqueT-=dt;if(h.toqueT<=0){h.toqueT=q_acaso(.7,1.4);if(!Q.mundial)Q.impeto=Math.min(1,Q.impeto+.012);q_toque(Q,1)}}
+  if(h.vai){h.vai.t+=dt/.22;const u=Math.min(1,h.vai.t),s=1-(1-u)*(1-u);h.x=h.vai.de.x+(h.vai.para.x-h.vai.de.x)*s;h.y=h.vai.de.y+(h.vai.para.y-h.vai.de.y)*s;if(u>=1)h.vai=null;return}
+  const vai=(p,perto,v=vel)=>{const d=longe(h,p);if(d<=perto)return true;const r=rumo(h,p),q=Math.min(d-perto*.98,v*dt);h.x+=r.x*q;h.y+=r.y*q;h.ang=Math.atan2(r.x,r.y);h.corre=true;return false};
+  if(Q.estado=="anda"){vai({x:Q_CX+Q_POSTO[i][0],y:8.6+Q_POSTO[i][1]},.15,6);return}
+  if(Q.estado=="sai"){vai({x:Q_CX+Q_POSTO[i][0]*.7,y:-4+Q_POSTO[i][1]},.15,6);return}
+  if(!i&&h.manual){h.manT=.8;if(h.preso<=.1)vai(q_cabe(h.manual),.12);if(h.corre)return}
+  if(!i&&(h.manT-=dt)>0&&!Q.mundial&&h.corre)return;
+  if(h.preso>0)return;
+  const al=h.alvo=q_alvo(Q,h),corpo=h.f.at.t=="corpo";
+  if(al){
+    const tam=al.w?1.5:al.chefe?.75:al.cristal?.5:0,alc=(corpo?1.05:4.2)+tam,d=longe(h,al),pode=Q.mundial&&!i?h.quer>0&&h.golpeT<=.5||h.golpeT<-2:h.golpeT<=0;
+    if(d>alc){if(!(!i&&h.manT>0))vai(al,alc)}
+    else{
+      h.ang=Math.atan2(al.x-h.x,al.y-h.y);
+      if(h.skillT<=0&&!(Q.mundial&&!i)&&al.nasce!==0){for(const s of ["ult","s1","s3"])if((s=="ult"?h.carga>=1&&(al.chefe||q_vivos(Q).length>1):h.cd[s]<=0)&&(i||s!="ult"||h.manT<=0)){const era=Q.impeto;if(q_usaIA(Q,i,s)){h.skillT=3;break}Q.impeto=era}}
+      if(h.preso<=0&&pode){if(Q.mundial&&!i&&h.quer>0){q_bateu(Q,"ataque");h.quer=0}q_ataca(Q,i,al)}
+    }
+  }else if(Q.baus.length&&!i)vai(Q.baus[0],.3);
+  else if(Q.guard&&!i)vai({x:Q.guard.x+1.2,y:Q.guard.y+.6},.4);
+  else if(i&&longe(h,{x:Q.l[0].x+Q_POSTO[i][0],y:Q.l[0].y+Q_POSTO[i][1]})>1.2)vai(q_cabe({x:Q.l[0].x+Q_POSTO[i][0],y:Q.l[0].y+Q_POSTO[i][1]}),.4);
+  for(const o of Q.l)if(o!=h){const d=longe(h,o);if(d<.75&&d>.01){const r=rumo(o,h);h.x+=r.x*dt*1.4;h.y+=r.y*dt*1.4}}
+  const p=q_cabe(h);h.x=p.x;h.y=p.y;
+}
+/** A skill que sai sozinha: mostra o golpe, mas não anima o grupo nem conta como minha */
+function q_usaIA(Q,i,s){if(i)return q_usa(Q,i,s);const m=Q.l[0];m.sozinha=true;const h=Q.l[0],guarda=[Q.noBau,Q.skills,Q.impeto,Q.ganhou.xp,Q.ev.length,Q.prova&&Q.prova.falta,Q.guard&&Q.guard.y],ok=q_usa(Q,0,s);h.sozinha=false;
+  if(ok){[Q.noBau,Q.skills,Q.impeto,Q.ganhou.xp]=guarda;if(Q.prova)Q.prova.falta=guarda[5];if(Q.guard)Q.guard.y=guarda[6];Q.ev=Q.ev.filter((e,n)=>n<guarda[4]||e.t=="golpe")}return ok}
+
+// ---- monstros, avisos no chão e perigos
+/** Um aviso no chão que cai depois de t segundos. sh usa as formas da luta */
+function q_avisa(Q,sh,t,cor,f,extra={}){Q.avisos.push({sh,t,total:t,cor,f,...extra})}
+function q_atinge(Q,sh,quem){Q.l.forEach((h,i)=>{if(!h.vai&&pega(sh,h,.2)>=0){h.preso=Math.max(h.preso,.3);const r=rumo(quem||Q.chefe||h,h);const p=q_cabe(mais(h,r,.4));h.x=p.x;h.y=p.y;q_ev(Q,"apanha",{i})}})}
+function q_monstroAnda(Q,m,dt){
+  m.nasce=Math.min(1,m.nasce+dt/.5);m.treme-=dt;m.corre=false;if(m.nasce<1||m.vida<=0)return;m.tonto-=dt;
+  if(m.carregando||m.tonto>0)return;
+  m.preso-=dt;m.pausa-=dt;if(m.preso>0)return;
+  m.trocaT=(m.trocaT||0)-dt;if(m.trocaT<=0||!m.rival){m.trocaT=m.chefe?q_acaso(4,7):q_acaso(1.2,2.2);m.rival=m.chefe?sorte(Q.l):[...Q.l].sort((a,b)=>longe(a,m)-longe(b,m)+Math.random()-.5)[0]}
+  const g=Q.guard&&Q.guard.vida>0&&longe(m.rival,m)>1.9?Q.guard:null,al=g||m.rival,d=longe(m,al)-(g?.8:0),alc=m.k.alc/1.6*(m.elite?1.4:1)*(m.w?1.6:1);
+  if(d>alc*(m.tp=="tiro"?.55:.72)){const r=rumo(m,al),v=m.k.vel/1.6*dt;m.x+=r.x*v;m.y+=r.y*v;m.ang=Math.atan2(r.x,r.y);m.corre=true;
+    for(const o of Q.m)if(o!=m&&o.vida>0){const q=longe(o,m);if(q<.8&&q>.01){const z=rumo(o,m);m.x+=z.x*dt*1.5;m.y+=z.y*dt*1.5}}const p=q_cabe(m);m.x=p.x;m.y=p.y}
+  else m.ang=Math.atan2(al.x-m.x,al.y-m.y);
+  if(m.pausa>0||d>alc)return;
+  m.pausa=m.k.pausa*q_acaso(.8,1.4)+m.k.pre;m.preso=m.k.pre+.3;
+  if(m.w)return q_golpeMundial(Q,m);
+  if(m.chefe)return q_golpeChefe(Q,m);
+  q_ev(Q,"bate",{m,para:{x:al.x,y:al.y}});
+  const bruto=m.tp=="bruto",c=mais(m,rumo(m,al),alc*.55),sh={k:"circulo",c,r:alc*(bruto?.8:.5)};
+  if(m.tp=="tiro")Q.espera=(Q.espera||[]).concat({t:m.k.pre,f:()=>{if(m.vida<=0)return;q_ev(Q,"tiro",{de:{x:m.x,y:m.y},para:{x:al.x,y:al.y},cor:(Q_MONS[m.id]||{}).c||"#ff8a5a"});g?q_leva(Q,8):q_atinge(Q,{k:"circulo",c:{x:al.x,y:al.y},r:.2},m)}});
+  else if(bruto||m.elite)q_avisa(Q,sh,m.k.pre,"#ff5a3a",()=>{if(m.vida>0){q_atinge(Q,sh,m);if(g)q_leva(Q,m.elite?40:30)}},{bum:true});
+  else Q.espera=(Q.espera||[]).concat({t:m.k.pre,f:()=>{if(m.vida>0){g?q_leva(Q,14):q_atinge(Q,sh,m)}}});
+}
+function q_leva(Q,d){const g=Q.guard;if(!g||g.vida<=0)return;g.vida=Math.max(0,g.vida-d);g.dor=.15;if(g.vida<=0)q_ev(Q,"quebra",{p:g,cor:Q.k.cor})}
+const q_linha=(a,g,l,w)=>({k:"linha",segs:[[{x:a.x,y:a.y},{x:a.x+Math.sin(g)*l,y:a.y+Math.cos(g)*l}]],w});
+function q_golpeChefe(Q,m){
+  const c=Q.k.cor,al=m.rival,q=Math.floor(Math.random()*3);q_ev(Q,"bate",{m,para:{x:al.x,y:al.y},forte:true});
+  const cai=(sh,t)=>q_avisa(Q,sh,t,c,()=>{if(m.vida>0)q_atinge(Q,sh,m)},{ef:sh.k=="linha"?"raio":"coluna"});
+  if(q==0)for(const h of Q.l.slice(0,3))cai({k:"circulo",c:{x:h.x,y:h.y},r:1},.95);
+  else if(q==1)cai(q_linha(m,Math.atan2(al.x-m.x,al.y-m.y),8,.7),.85);
+  else cai({k:"circulo",c:{x:m.x,y:m.y},r:2.3},1);
+}
+/** Cada boss mundial tem os seus 4 golpes (mundiais.gd), aqui em versão de tela pequena */
+function q_golpeMundial(Q,m){
+  const w=Q_MUNDIAIS[Q.boss.id],[qual,,n]=w.golpes[Q.qualG=((Q.qualG??-1)+1)%4],cor=Q_EL[w.el]||"#ff7a2a",al=m.rival,g=Math.atan2(al.x-m.x,al.y-m.y);m.pausa=2.6;m.preso=1.5;q_ev(Q,"bate",{m,para:{x:al.x,y:al.y},forte:true});
+  const cai=(sh,t,ef)=>q_avisa(Q,sh,t,cor,()=>q_atinge(Q,sh,m),{ef}),rd=(k,r,ef,passo=.12)=>{for(let i=0;i<k;i++){const h=i<Q.l.length?Q.l[i]:null;cai({k:"circulo",c:q_cabe(h?{x:h.x+q_acaso(-.4,.4),y:h.y+q_acaso(-.4,.4)}:{x:q_acaso(.5,9.5),y:q_acaso(0,12)}),r},1+i*passo,ef)}};
+  switch(qual){
+    case"chuva":rd(Math.min(10,n),.95,"cai");break;case"tentaculos":rd(Math.min(8,n),.9,"brota",.08);break;case"pocas":rd(Math.min(6,n),1.1,"coluna",.05);break;case"crias":rd(n,1,"coluna");break;
+    case"salto":cai({k:"circulo",c:q_cabe(al),r:n/1.9},1.3,"salto");break;
+    case"sopro":for(let i=0;i<n;i++)cai({k:"cone",o:{x:m.x,y:m.y},d:{x:Math.sin(g+(i-(n-1)/2)*.75),y:Math.cos(g+(i-(n-1)/2)*.75)},len:6.5,meio:.28},1.2,"sopro");break;
+    case"raio":for(let i=0;i<n;i++)cai(q_linha(m,g+(i-(n-1)/2)*.7,11,.6),1.2,"raio");break;
+    case"investida":for(let i=0;i<n;i++)cai(q_linha(m,g+(i-(n-1)/2)*.6,10,.9),1.1+i*.35,"raio");break;
+    case"cruz":for(let i=0;i<Math.min(6,n);i++)cai(q_linha(m,g+i*6.283/Math.min(6,n),9,.5),1.2,"raio");break;
+    case"onda":{const y=cad(al.y,1,12);for(let i=-1;i<2;i++)cai({k:"linha",segs:[[{x:-.4,y:y+i*2.4},{x:10.4,y:y+i*2.4}]],w:.7},1.1+(i+1)*.35,"raio");break}
+    case"aneis":for(let i=0;i<Math.min(3,n);i++)cai({k:"circulo",c:{x:m.x,y:m.y},r:1.9+i*1.1},.9+i*.55,"coluna");break;
+    default:for(let i=0;i<n;i++){const a=i*6.283/n+Math.random()*.4;cai({k:"circulo",c:q_cabe({x:m.x+Math.sin(a)*3.1,y:m.y+Math.cos(a)*3.1}),r:1.15},1.1+i*.1,"vento")}
+  }
+}
+function q_perigo(Q){
+  const h=sorte(Q.l),cor=Q.k.cor;
+  if(Q.k.faixa){const d=Math.random()<.5,sh={k:"linha",segs:[d?[{x:-.4,y:h.y},{x:10.4,y:h.y}]:[{x:h.x,y:-1.5},{x:h.x,y:13.5}]],w:.55};q_avisa(Q,sh,1,cor,()=>q_atinge(Q,sh,{x:h.x,y:h.y-1}),{ef:"raio"})}
+  else for(let i=0;i<4;i++){const sh={k:"circulo",c:i?q_cabe({x:q_acaso(1,9),y:q_acaso(0,12)}):{x:h.x,y:h.y},r:.95};q_avisa(Q,sh,1+i*.15,cor,()=>q_atinge(Q,sh),{ef:Q.tema=="gelo"?"cai":"coluna"})}
+}
+
+// ---- as provas do chefe: quebrar o escudo ou parar o golpe forte
+function q_prova(Q,tipo){
+  const x=(Q.mundial?{escudo:[80,14],golpe:[40,7]}:{escudo:[62,16],golpe:[32,7]})[tipo],c=Q.chefe;Q.prova={tipo,falta:x[0],total:x[0],t:x[1],dura:x[1]};c.preso=0;
+  c.vaiMeio={x:5,y:5};c.blindado=tipo=="escudo";c.carregando=tipo=="golpe";
+  q_diz(Q,tipo=="escudo"?"Escudo!":"Golpe forte!",(Q.mundial?"Toque e use as skills para ":"Use as skills para ")+(tipo=="escudo"?"quebrar":"impedir"),tipo=="escudo"?"#8ad8ff":"#ff8a6a");
+}
+function q_provas(Q,dt){
+  const c=Q.chefe;if(!c||c.vida<=0){Q.prova=null;return}
+  if(c.vaiMeio){c.x+=(c.vaiMeio.x-c.x)*Math.min(1,dt*6);c.y+=(c.vaiMeio.y-c.y)*Math.min(1,dt*6);if(longe(c,c.vaiMeio)<.1)c.vaiMeio=null}
+  if(Q.prova){
+    const p=Q.prova;p.t-=dt;
+    if(p.falta<=0){Q.prova=null;c.blindado=c.carregando=false;c.tonto=4;q_conta(Q,p.tipo);if(!Q.mundial)q_xp(Q,6,c);q_diz(Q,p.tipo=="escudo"?"Escudo quebrado!":"Golpe interrompido!","O chefe está tonto: ataque!","#9df0b0");q_ev(Q,"quebra",{p:c,cor:"#8ad8ff",g:true})}
+    else if(p.t<=0){Q.prova=null;c.blindado=c.carregando=false;if(p.tipo=="golpe"){q_ev(Q,"explode",{p:{x:c.x,y:c.y},cor:Q.k.cor});q_atinge(Q,{k:"circulo",c:{x:c.x,y:c.y},r:9},c);Q.l.forEach(h=>h.preso=.8)}}
+    return;
+  }
+  if(c.nasce<1)return;
+  if(Q.mundial){Q.volta-=dt;if(Q.volta<=0&&c.tonto<=0){Q.volta=30;q_prova(Q,++Q.vezes%2?"escudo":"golpe")}return}
+  const v=c.vida/c.max;
+  if(Q.fase==1&&v<.68){Q.fase=2;q_prova(Q,"escudo");q_onda(Q,[1,0,1,0])}else if(Q.fase==2&&v<.36){Q.fase=3;Q.volta=24;q_prova(Q,"golpe")}else if(Q.fase==3&&(Q.volta-=dt)<=0){Q.volta=24;q_prova(Q,++Q.vezes%2?"escudo":"golpe")}
+}
+const Q_QUEST_XP=[220,540];
+/** A vida do boss mundial desce pelo tempo e pela fúria, como no PC */
+function q_boss_mundial(Q,dt){
+  const c=Q.chefe;if(!c||Q.estado!="luta")return;Q.comboT-=dt;if(Q.comboT<=0)Q.combo=0;
+  const f=q_furia(Q);let r=1/Q_PARADO+(1/Q_RAPIDO-1/Q_PARADO)*f;if(c.blindado)r*=.35;else if(c.tonto>0)r=1/Q_RAPIDO;if(c.nasce<1)r=0;
+  Q.boss.p=Math.min(1,Q.boss.p+r*dt);c.vida=c.max*Math.max(.0001,1-Q.boss.p);
+  Q.xpJ+=dt/60*((Q_QUEST_XP[0]+(Q_QUEST_XP[1]-Q_QUEST_XP[0])*f)*5-60);Q.xpT+=dt;if(Q.xpT>=3||Q.boss.p>=1){Q.xpT=0;const n=Math.floor(Q.xpJ);if(n>0){Q.xpJ-=n;q_xp(Q,n,Q.l[0])}}
+  if(Q.boss.p>=1){c.vida=0;Q.estado="fim";Q.t=0;Q.prova=null;Q.avisos=[];q_ev(Q,"morre",{m:c});q_ev(Q,"venceu_boss")}
+}
+/** Vence a sala na hora, com o XP do que faltava: só no painel do Rodrigo */
+function q_passa(Q){
+  if(Q.mundial){if(Q.estado!="luta")return;q_xp(Q,(1-Q.boss.p)*Q_RAPIDO*(Q_QUEST_XP[1]*5-60)/60,Q.l[0]);Q.boss.p=1;return}
+  if(Q.estado=="anda")q_comeca(Q);if(Q.estado!="luta")return;
+  for(const m of Q.m)if(m.vida>0)q_morreu(Q,m);for(const c of Q.alvos)if(c.vida>0){c.vida=0;q_quebrou(Q,c)}
+  if(Q.tipo=="luta"&&Q.ondas>1){q_conta(Q,"monstro",7);q_xp(Q,7*Q_XP.monstro,Q.l[0])}
+  q_vence(Q);
+}
+function q_vence(Q){
+  const t=Q.tipo;Q.estado="premio";Q.t=0;Q.feitas++;Q.prova=null;Q.avisos=[];q_conta(Q,"sala");for(const m of Q.m)if(m.vida>0){m.vida=0;q_ev(Q,"morre",{m});q_conta(Q,"monstro");q_xp(Q,Q_XP.monstro,m)}
+  if(Q.guard){if(Q.guard.vida>0){q_conta(Q,"evento");Q.baus.push({x:5,y:7,t:0});q_diz(Q,"Conseguimos!","Baú de bônus para o grupo","#ffd25e")}Q.guard=null}
+  if(["tesouro","luta","elite"].includes(t))Q.baus.push({x:5,y:6,t:0});
+  if(t=="chefe"){Q.baus.push({x:5,y:7,t:0});q_conta(Q,"masmorra");q_ev(Q,"masmorra");q_diz(Q,"Masmorra vencida!","Rumo à próxima","#ffd25e")}
+  q_ev(Q,"vence");
+}
+function q_abre(Q,b){q_conta(Q,"bau");q_xp(Q,Q_XP.bau,b);q_ev(Q,"bau",{b,ouro:b.bonus?1.5*(1+Q.impeto):0,token:b.bonus&&Math.random()<.15?1:0})}
+function q_naSala(Q,dt){
+  const v=Q.m.filter(m=>m.vida>0).length,m=Q.tipo;Q.nasceT-=dt;
+  if(!["entrada","tesouro","elite"].includes(m)&&!Q.mundial&&(Q.perigoT-=dt)<=0){Q.perigoT=q_acaso(3,4.5)*(m=="chefe"?1.4:1);q_perigo(Q)}
+  const vem=(s,lim,l)=>{if(Q.nasceT<=0&&v<lim){Q.nasceT=s;q_onda(Q,l)}};let fim=false;
+  switch(m){
+    case"entrada":case"tesouro":case"elite":fim=!v;break;
+    case"luta":if(!v){fim=--Q.ondas<=0;if(!fim)q_onda(Q,[0,2,3,1,0,1,1])}break;
+    case"defende":Q.tempoSala-=dt*(1+Q.impeto);if(Q.tempoSala>3&&Q.guard.vida>0)vem(3,8,[sorte([0,1]),sorte([0,1,1,2])]);fim=Q.guard.vida>0?Q.tempoSala<=0:!v;break;
+    case"escolta":{const g=Q.guard;g.parado=q_vivos(Q).some(o=>longe(o,g)<1.6)?"Tire os monstros de perto da carroça":"";if(!g.parado)g.y-=.85/1.6*dt*(1+Q.impeto*.5);vem(5,6,[sorte([0,1]),sorte([0,1,1,2])]);fim=g.y<=1.2;break}
+    case"resiste":Q.tempoSala-=dt*(1+Q.impeto);if(Q.tempoSala>3)vem(2.6,8,[sorte([0,1,1,2]),sorte([0,1])]);fim=Q.tempoSala<=0;break;
+    case"cristais":vem(3.6,7,[sorte([0,1,2]),sorte([0,1])]);fim=Q.alvos.every(c=>c.vida<=0);break;
+    case"chefe":q_provas(Q,dt);fim=!Q.mundial&&Q.chefe.vida<=0;
+  }
+  if(fim)q_vence(Q);
+}
+function q_objetivo(Q){
+  if(Q.estado=="sai"||Q.estado=="premio")return Q.baus.length?"Pegue o baú":Q.tipo=="chefe"?"Masmorra vencida!":"Sala vencida!";
+  if(Q.mundial)return Q.combo<3?"Toque para atacar e use as skills":Q.combo+" golpes seguidos!";
+  const v=Q.m.filter(m=>m.vida>0).length,t=Q_DIZ[Q.tipo];
+  switch(Q.tipo){case"resiste":return `${t} por ${Math.ceil(Math.max(0,Q.tempoSala))} s`;case"defende":return Q.guard&&Q.guard.vida>0?`${t}: ${Math.ceil(Math.max(0,Q.tempoSala))} s`:"O cristal caiu: vençam os monstros";
+    case"escolta":return Q.guard&&Q.guard.parado||`${t}: ${Math.round(cad((11-(Q.guard?Q.guard.y:11))/9.8,0,1)*100)}%`;case"cristais":return `${t}: faltam ${Q.alvos.filter(c=>c.vida>0).length}`;case"elite":case"chefe":return t}
+  return Q.estado=="anda"?t:`${t}: faltam ${v}`;
+}
+/** Um passo do tempo. Devolve false quando a masmorra ou o boss acabou */
+function q_passo(Q,dt){
+  Q.t+=dt;Q.tempo+=dt;
+  Q.impeto=Math.max(0,Q.impeto-dt*(Q.mundial?.03+.21*Q.impeto:.015+.035*Q.impeto));
+  if(Q.espera){const j=Q.espera;Q.espera=[];for(const e of j){e.t-=dt;if(e.t<=0)e.f();else Q.espera.push(e)}}
+  for(const a of Q.avisos){a.t-=dt;if(a.t<=0){a.foi=true;a.f();q_ev(Q,"cai",{a})}}Q.avisos=Q.avisos.filter(a=>!a.foi);
+  if(Q.estado=="anda"&&Q.t>1.05)q_comeca(Q);
+  Q.l.forEach((h,i)=>q_heroiAnda(Q,i,dt));Q.m.forEach(m=>q_monstroAnda(Q,m,dt));
+  if(Q.guard&&Q.guard.dor)Q.guard.dor=Math.max(0,Q.guard.dor-dt);
+  for(const b of Q.baus){b.t+=dt;if(b.t>.35&&Q.l.some(h=>longe(h,b)<1)||b.t>4){b.pego=true;q_abre(Q,b)}}Q.baus=Q.baus.filter(b=>!b.pego);
+  if(Q.estado=="luta"){Q.mundial&&q_provas(Q,0);if(Q.mundial)q_boss_mundial(Q,dt);if(Q.estado=="luta")q_naSala(Q,dt)}
+  else if(Q.estado=="premio"&&!Q.baus.length&&Q.t>(Q.tipo=="chefe"?1.8:.5)){Q.estado="sai";Q.t=0}
+  else if(Q.estado=="sai"&&Q.t>1.25){if(Q.n+1<Q.salas.length)q_entra(Q);else return false}
+  return Q.estado!="fim"||Q.t<3.2;
+}
+// ---------- quest e boss mundial: a tela, o toque e o save. As regras estão em quest.js e a cena em 3d/quest3d.js
+const Q_MONS={"automato": {"c": "#6af0ff", "e": 1.55, "n": "Autômato Supremo", "p": "Idle", "t": "chefe"}, "bruxa_gelo": {"c": "#a0f0ff", "e": 0.88, "n": "Bruxa do Gelo", "p": "Idle", "t": "tiro"}, "caldeira": {"c": "#ffb04a", "e": 1.32, "n": "Caldeira Ambulante", "p": "Idle", "t": "bruto"}, "carrasco": {"c": "#d05a5a", "e": 1.32, "n": "Carrasco", "p": "Idle", "t": "bruto"}, "dama_cogumelo": {"c": "#ffb0c0", "e": 0.88, "n": "Dama dos Cogumelos", "p": "Idle", "t": "tiro"}, "demonio": {"c": "#ffb03a", "e": 0.92, "n": "Demônio", "p": "Idle", "t": "corpo"}, "diabrete": {"c": "#ff9a3a", "e": 0.74, "n": "Diabrete", "p": "Idle", "t": "veloz"}, "ent": {"c": "#a8e05a", "e": 1.32, "n": "Velho Carvalho", "p": "Idle", "t": "bruto"}, "escaravelho": {"c": "#ffd24a", "e": 0.74, "n": "Filho do Escaravelho", "p": "Idle", "t": "veloz"}, "esqueleto": {"c": "#b8a8e0", "e": 0.92, "n": "Esqueleto", "p": "Idle", "t": "corpo"}, "farao": {"c": "#5af0e0", "e": 1.55, "n": "Faraó Esquecido", "p": "Idle", "t": "chefe"}, "gelado": {"c": "#c8f0ff", "e": 0.92, "n": "Guerreiro Gelado", "p": "Idle", "t": "corpo"}, "gigante_gelo": {"c": "#c8f0ff", "e": 1.32, "n": "Gigante de Gelo", "p": "Idle", "t": "bruto"}, "golem_lava": {"c": "#ff8a2a", "e": 1.32, "n": "Golem de Brasa", "p": "Idle", "t": "bruto"}, "guarda_serpente": {"c": "#7af0b0", "e": 1.32, "n": "Guarda Serpente", "p": "Idle", "t": "bruto"}, "guardiao_mata": {"c": "#d0ff7a", "e": 1.55, "n": "Guardião da Mata", "p": "Idle", "t": "chefe"}, "homem_folha": {"c": "#c8f06a", "e": 0.92, "n": "Homem-Folha", "p": "Idle", "t": "corpo"}, "lata": {"c": "#6af0ff", "e": 0.92, "n": "Soldado de Lata", "p": "Idle", "t": "corpo"}, "lobo_neve": {"c": "#ffffff", "e": 0.74, "n": "Lobo da Neve", "p": "Idle", "t": "veloz"}, "morto_veloz": {"c": "#a8d080", "e": 0.74, "n": "Rastejante", "p": "Idle", "t": "veloz"}, "mumia": {"c": "#5af0d0", "e": 0.92, "n": "Múmia", "p": "Idle", "t": "corpo"}, "necromante": {"c": "#b46aff", "e": 0.88, "n": "Necromante", "p": "Idle", "t": "tiro"}, "piromante": {"c": "#ffc04a", "e": 0.88, "n": "Piromante", "p": "Idle", "t": "tiro"}, "rainha_gelo": {"c": "#d0f8ff", "e": 1.55, "n": "Rainha do Inverno", "p": "Idle", "t": "chefe"}, "raposa_ma": {"c": "#ffd06a", "e": 0.74, "n": "Raposa Sombria", "p": "Idle", "t": "veloz"}, "rei_ossos": {"c": "#c08aff", "e": 1.55, "n": "Rei dos Ossos", "p": "Idle", "t": "chefe"}, "sacerdote": {"c": "#ffd24a", "e": 0.88, "n": "Sacerdote do Sol", "p": "Idle", "t": "tiro"}, "senhor_brasa": {"c": "#ffb03a", "e": 1.55, "n": "Senhor da Brasa", "p": "Idle", "t": "chefe"}, "torre_viva": {"c": "#ffb04a", "e": 0.88, "n": "Atirador a Vapor", "p": "Idle", "t": "tiro"}, "zangao": {"c": "#ffe06a", "e": 0.74, "n": "Zangão de Corda", "p": "Idle", "t": "veloz"}};
+const HORA=()=>Date.now()/1000,q_dia=()=>Math.floor((HORA()-10800)/86400),q_semana=()=>Math.floor((HORA()-10800+259200)/604800);
+let ganhos=null,enviando=null,salvaQ=false,auras=null;   // o que a quest rendeu e ainda não foi para o save; fica no aparelho até ir
+const ganhoNovo=()=>({uid:sessao.uid,id:b64(crypto.getRandomValues(new Uint8Array(9))),b:save.dados.ativo,xp:0,ouro:0,tokens:0,conta:{},guilda:0,boss:null});
+const anota=()=>{try{localStorage.setItem("mythicera-quest",JSON.stringify([ganhos,enviando].filter(Boolean)))}catch(e){}};
+const temGanho=g=>g&&(g.xp||g.ouro||g.tokens||g.guilda||g.boss||Object.keys(g.conta).length);
+function lote(){if(!ganhos||ganhos.uid!=sessao.uid)ganhos=ganhoNovo();return ganhos}
+const melhorBoss=(a,b)=>!a||b&&b.b>=a.b?b&&a&&a.b==b.b?{b:b.b,p:Math.max(a.p,b.p),pago:a.pago||b.pago}:b:a;
+/** Missões do passe que contam coisas da quest: só as que o jogo do PC já sorteou para hoje e para esta semana */
+function contaMissoes(d,k,n,raca=""){
+  const p=d.passe;if(!p)return;if(["sala","monstro","skill"].includes(k))contaMissoes(d,"c_"+k,n,H[d.herois[d.ativo].id].r);
+  for(const [l,q,agora,pt] of [["d","dia",q_dia(),100],["s","sem",q_semana(),300]])if(+p[q]==agora)for(const x of p[l]||[])if(x.id==k&&+x.f<+x.meta&&(!x.raca||x.raca==raca)){x.f=Math.min(+x.meta,+x.f+n);if(x.f>=+x.meta)p.xp=(+p.xp||0)+pt}
+}
+/** Põe no save o que a quest rendeu, como Jornada.adianta() e Social.venceu() fazem no PC */
+function aplica(d,g){
+  const era=d.ativo;if(d.herois[g.b])d.ativo=g.b;
+  if(g.xp){const a=d.herois[d.ativo],foi=anda(a,g.xp*ritmo(a,d)*(1+bonusAberto(d)));for(const b in d.herois)if(b!=d.ativo&&H[d.herois[b].id])anda(d.herois[b],foi*.1);d.cofre.ouro=+d.cofre.ouro+basico(d)*(1+.05*melhoria(d,"bolsa"))*g.xp/60}
+  if(g.ouro)d.cofre.ouro=+d.cofre.ouro+Math.round(g.ouro*basico(d));
+  for(const k in g.conta)contaMissoes(d,k,g.conta[k]);
+  d.ativo=era;
+  if(g.boss){const s=d.social=d.social||{},m=s.boss||{};
+    if(+(m.b??-1)<=g.boss.b){const foi=+m.b==g.boss.b&&m.pago;s.boss={b:g.boss.b,p:Math.max(+m.b==g.boss.b?+m.p||0:0,Math.round(g.boss.p*1e4)/1e4),pago:!!(foi||g.boss.pago)};
+      if(g.boss.pago&&!foi){s.vencidos=(+s.vencidos||0)+1;d.cofre.tokens=+d.cofre.tokens+3;d.cofre.ouro=+d.cofre.ouro+Math.round(15*basico(d));g.guilda+=5}}}
+  if(g.tokens)d.cofre.tokens=+d.cofre.tokens+g.tokens;
+  const gu=d.social&&d.social.guilda;if(g.guilda&&gu&&gu.cod){if(+gu.sem!=q_semana()){gu.sem=q_semana();gu.eu=0;for(const c in gu.m||{})gu.m[c].p=0}gu.eu=+gu.eu+g.guilda}
+}
+const bonusAberto=d=>(+((d.cofre.efeitos||{}).pedra_xp||0)>HORA()?.15:0)+((auras||[]).includes("criador")?.1:(auras||[]).includes("fundador")?.03:0);
+/** Envia para a nuvem. O lote tem um número: se a resposta se perder no caminho, ele não entra duas vezes */
+async function enviaQuest(olha=false){
+  if(salvaQ||ocupado||!sessao)return false;if(!enviando){if(!temGanho(ganhos)){if(olha){try{const s=await busca();if(s&&!s.vazio)save=s}catch(e){return false}}return true}enviando=ganhos;ganhos=null;anota()}
+  salvaQ=true;let ok=false;
+  try{for(let i=0;i<4&&!ok;i++){
+    const s=await busca();if(!s||s.vazio)break;save=s;
+    const p=s.dados.painel;if(p&&p.g==enviando.id){ok=true;break}
+    if(aberto(s))break;
+    const d=structuredClone(s.dados);passa(d,!!(T&&T.quest));aplica(d,structuredClone(enviando));
+    d.painel={rev:p?p.rev:s.rev,g:enviando.id};d.aberto=false;if(d.ids100)lembra(d);
+    const [c,j]=await pede("PATCH",`/rest/v1/saves?select=dados,rev,atualizado&user_id=eq.${sessao.uid}&rev=eq.${s.rev}`,{dados:d,rev:s.rev+1},true);
+    if(c!=200)throw 0;if(j&&j.length){save=j[0];ok=true}
+  }}catch(e){}
+  if(ok){enviando=null;anota()}salvaQ=false;return ok;
+}
+async function esperaEnvio(){for(let i=0;i<60&&(salvaQ||ocupado);i++)await new Promise(r=>setTimeout(r,100));for(let i=0;i<2;i++)if(!await enviaQuest())return false;return !enviando&&!temGanho(ganhos)}
+/** O que sobrou de uma quest fechada no susto entra na próxima vez que o painel abrir */
+async function sobraDaQuest(){
+  if(!sessao||!save||!save.dados||T)return;let l=[];try{l=JSON.parse(localStorage.getItem("mythicera-quest"))||[]}catch(e){}
+  l=l.filter(g=>g.uid==sessao.uid);if(!l.length||enviando||ganhos)return;enviando=l.pop();ganhos=l.pop()||null;if(aberto(save))return;await enviaQuest();if(temGanho(ganhos))await enviaQuest();
+}
+/** O save como ele fica com tudo o que a quest já rendeu */
+function agoraQ(){const d=passa(structuredClone(save.dados),true);for(const g of [enviando,ganhos])if(g)aplica(d,structuredClone(g));return d}
+const bossFeito=(d=save.dados)=>{const m=melhorBoss(melhorBoss((d.social||{}).boss,enviando&&enviando.boss),ganhos&&ganhos.boss)||{},b=q_bloco();return {feito:+m.b>b||+m.b==b&&!!m.pago,p:+m.b==b?+m.p||0:0}};
+
+// ---------- entrada, na tela principal
+function portas(pc){
+  const f=bossFeito(),w=Q_MUNDIAIS[q_boss()],falta=relogio(q_falta());
+  return el("div",{class:"portas"},
+    el("button",{class:"porta forte","data-f":"quest",disabled:pc||ocupado,onclick:()=>abreQuest()},el("strong",{},"Entrar na quest"),el("small",{},"Masmorra em grupo, com o herói que está na quest")),
+    el("button",{class:"porta","data-f":"boss",disabled:pc||ocupado||f.feito,onclick:()=>abreQuest(true)},el("strong",{},f.feito?"Boss mundial vencido":w.nome),el("small",{},f.feito?"O próximo nasce em "+falta:"Boss mundial, vai embora em "+falta+(f.p?`. Já perdeu ${Math.floor(f.p*100)}% da vida`:""))));
+}
+let grupoIA=null;
+function idsDoGrupo(id){
+  const t=H[id].t;if(!grupoIA||grupoIA.t!=t||grupoIA.l.includes(id)){let l=embaralha(Object.keys(H).filter(i=>H[i].t==t&&i!=id));if(l.length<4)l=l.concat(embaralha(Object.keys(H).filter(i=>H[i].t==t+1)));grupoIA={t,l:l.slice(0,4)}}
+  return [id,...grupoIA.l];
+}
+let ultimoTema="";
+function novoTema(){const l=Object.keys(Q_TEMAS).filter(t=>t!=ultimoTema);return ultimoTema=sorte(l)}
+async function abreQuest(boss=false){
+  if(ocupado||aberto(save)||T&&!T.quest)return;const h=save.dados.herois[save.dados.ativo];
+  if(boss&&bossFeito().feito)return;
+  if(T)largaQuest();if(!auras){auras=[];pede("GET","/rest/v1/distintivos?select=tipo&user_id=eq."+sessao.uid,null,true).then(([s,j])=>{if(s==200&&Array.isArray(j))auras=j.map(x=>x.tipo)}).catch(()=>{})}
+  CENA=null;const b=q_bloco(),bo=boss?{b,id:q_boss(b),p:bossFeito().p}:null;
+  const Q=T=novaQuest({tema:bo?Q_MUNDIAIS[bo.id].tema:novoTema(),ids:idsDoGrupo(h.id),ren:+h.ren||0,boss:bo});
+  Q.antes=retratoXP();Object.assign(Q,{L:{l:Q.l,coisas:[]},vis:Q.l,fx:[],nums:[],marcas:[],coisas:[],cena:{blocos:[],discos:[],zumbis:[],pocas:[]},salvaT:12,hudT:0,certo:""});
+  document.body.style.overflow="hidden";let d=$("luta");if(d)d.remove();
+  const bot=q=>{const s=Q.l[0].f.s[q],e=el("button",{"data-s":q,"aria-label":s.n},el("img",{src:"data:image/webp;base64,"+IC[s.i],alt:"",draggable:"false"}),el("i",{class:"qs-cd"}),el("small",{},NOME_ACAO[q]));
+    e.addEventListener("pointerdown",v=>{v.preventDefault();usaSkill(q)});e.addEventListener("click",v=>{if(v.detail==0)usaSkill(q)});return e};
+  d=el("section",{id:"luta",class:"quest",role:"dialog","aria-label":boss?"Boss mundial":"Quest"},
+    el("div",{class:"qs-topo"},el("div",{class:"qs-her",id:"qs-her"}),el("button",{class:"leve",onclick:()=>fechaQuest()},"Sair")),
+    el("div",{class:"qs-nivel"},el("b",{id:"qs-nome"}),el("span",{id:"qs-cofre"}),el("div",{class:"barra"},el("i",{id:"qs-xp"}))),
+    el("div",{id:"qs-acao"}),
+    el("div",{class:"lt-meio",id:"qs-meio"},el("canvas",{id:"lt-c"}),el("div",{class:"lt-carga",id:"lt-carga"},el("i"),el("span",{},boss?"O boss está chegando":"Abrindo a masmorra")),
+      el("div",{class:"qs-obj"},el("p",{id:"qs-obj",role:"status"}),el("div",{class:"qs-bv",id:"qs-bv",hidden:true},el("i"),el("span")),el("div",{class:"qs-pv",id:"qs-pv",hidden:true},el("i"),el("span"))),el("div",{class:"qs-diz",id:"qs-diz"})),
+    el("div",{id:"lt-baixo"},el("div",{class:"qs-furia",id:"qs-furia"},el("i"),el("span")),el("div",{class:"lt-sk",id:"qs-sk"},...["s1","s2","s3","ult"].map(bot)),el("div",{class:"par qs-par",id:"qs-par"})));
+  document.body.append(d);if(!(history.state&&history.state.luta))history.pushState({luta:1},"");
+  dedo(d.querySelector("#lt-c"));hudQ(true);
+  const cena=abreMotor().then(m=>m.quest(Q,{chao:chaoQuest,mons:Q_MONS,mundiais:Q_MUNDIAIS}));
+  cena.then(g=>{if(T!=Q)return g.acaba();Q.g3=g;$("qs-meio").prepend(g.cv);d.classList.add("tres");const c=$("lt-carga");if(c)c.remove();Q.ant=performance.now();Q.raf=requestAnimationFrame(quadroQ)})
+    .catch(e=>{console.warn("quest:",e);const c=T==Q&&$("lt-carga");if(c)c.replaceChildren(el("span",{},"Não deu para carregar a quest. Veja a internet."),el("button",{onclick:()=>abreQuest(boss)},"Tentar de novo"))});
+}
+function largaQuest(){if(!T)return;cancelAnimationFrame(T.raf);guardaBoss();if(T.g3){T.g3.acaba();T.g3=null}}
+function fechaQuest(){if(!T)return;largaQuest();T=null;palco=null;const d=$("luta");if(d)d.remove();document.body.style.overflow="";escopo="";pinta();enviaQuest().then(()=>enviaQuest()).then(()=>{escopo="";pinta()});if(history.state&&history.state.luta)history.back()}
+function guardaBoss(pago=false){if(T&&T.mundial&&(T.boss.p>0||pago)){const g=lote();g.boss=melhorBoss(g.boss,{b:T.boss.b,p:T.boss.p,pago});anota()}}
+
+// ---------- toque
+function usaSkill(q){if(!T||!T.quest||!T.g3||T.pausa)return;T.fila=null;if(!q_usa(T,0,q))T.fila={q,ate:T.tempo+.6};      // tocou um instante antes da hora: sai assim que der
+  else{if(navigator.vibrate)navigator.vibrate(12);const b=document.querySelector(`#qs-sk [data-s=${q}]`);if(b){b.classList.remove("bate");void b.offsetWidth;b.classList.add("bate")}}}
+/** Segurar ou arrastar o dedo leva o herói; no boss mundial, um toque rápido ataca */
+function dedo(c){
+  let id=null,t0=0,a=0,b=0,andou=false;const onde=e=>T&&T.g3?T.g3.campo(e.clientX,e.clientY):null;
+  c.addEventListener("pointerdown",e=>{if(id!=null||!T||!T.g3)return;id=e.pointerId;c.setPointerCapture(id);t0=performance.now();a=e.clientX;b=e.clientY;andou=false;if(T.mundial){T.l[0].quer=.35;T.toque={x:e.clientX,y:e.clientY,t:0}}else if(!T.mundial)T.espeDedo=setTimeout(()=>{if(id!=null&&T){andou=true;T.l[0].manual=onde(e)}},130)});
+  c.addEventListener("pointermove",e=>{if(e.pointerId!=id||!T)return;if(Math.hypot(e.clientX-a,e.clientY-b)>14)andou=true;if(andou)T.l[0].manual=onde(e)});
+  const solta=e=>{if(e.pointerId!=id)return;id=null;if(!T)return;clearTimeout(T.espeDedo);T.l[0].manual=null};c.addEventListener("pointerup",solta);c.addEventListener("pointercancel",solta);
+}
+
+// ---------- o que aconteceu vira ganho, número e aviso
+function trataQ(Q){
+  const g=lote();let mudou=false;
+  for(const e of Q.ev){
+    if(e.t=="xp"){g.xp+=e.s;mudou=true;if(e.s>=2.5&&!Q.mundial||e.s>=20)numQ(Q,e.p||Q.l[0],"+"+Math.round(e.s)+" s de XP","#ffe27a",e.s>=12)}
+    else if(e.t=="conta"){g.conta[e.k]=(g.conta[e.k]||0)+e.n;if(e.k=="escudo"||e.k=="golpe")mudou=true}
+    else if(e.t=="bau"){if(e.ouro){g.ouro+=e.ouro;numQ(Q,{x:e.b.x,y:e.b.y-1},"+"+mil(e.ouro*basico(save.dados))+" de ouro","#ffd23a",true)}if(e.token){g.tokens++;Q.ganhou.tokens++;numQ(Q,{x:e.b.x,y:e.b.y-2},"+1 token","#d090ff",true)}}
+    else if(e.t=="masmorra")g.guilda+=1;
+    else if(e.t=="diz"){Q.faixaQ={...e,t:0};const x=$("qs-diz");x.replaceChildren(el("b",{style:"color:"+e.cor},e.a),e.b?el("span",{},e.b):"");x.classList.remove("vai");void x.offsetWidth;x.classList.add("vai")}
+    else if(e.t=="dano")numQ(Q,e.m,String(e.d),e.g?"#ffd23a":"#fff2c8",e.g);
+    else if(e.t=="golpe"){const meus=Q.fx.filter(f=>f.t=="golpe"&&f.i).length;if(!e.i||meus<3)Q.fx.push({...e,t0:0,dur:.75});if(!e.i&&e.slot=="ult"&&navigator.vibrate)navigator.vibrate(30)}
+    else if(e.t=="tiro")Q.fx.push({...e,t0:0,dur:.3});
+    else if(e.t=="ataque"&&!e.corpo)Q.fx.push({t:"tiro",de:e.de,para:e.para,cor:e.cor,t0:0,dur:.22});
+    else if(e.t=="cai"&&!e.a.ef)Q.fx.push({t:"bum",p:e.a.sh.c,r:e.a.sh.r,cor:e.a.cor,t0:0,dur:.4});
+    else if(e.t=="venceu_boss"){guardaBoss(true);g.guilda+=0;enviaQuest();Q.venceu=true}
+    if(Q.g3)Q.g3.senteQ(e);
+  }
+  Q.ev=[];if(mudou)Q.sujo=true;
+}
+function numQ(Q,p,s,cor,g){if(Q.nums.length<22)Q.nums.push({x:p.x+(Math.random()-.5)*.6,y:p.y,s,cor,g,t:0,o:0})}
+function quadroQ(agora){
+  const Q=T;if(!Q||!Q.quest)return;const dt=Math.min(.05,(agora-Q.ant)/1000);Q.ant=agora;Q.raf=requestAnimationFrame(quadroQ);
+  if(!Q.pausa&&!Q.acabou){if(Q.fila){const f=Q.fila;Q.fila=null;if(Q.tempo<f.ate&&!q_usa(Q,0,f.q))Q.fila=f}if(!q_passo(Q,dt))Q.acabou=true;trataQ(Q);if(Q.acabou){if(Q.mundial)return fimDoBoss(Q);novaMasmorra(Q);return}}
+  Q.fx.forEach(f=>f.t0+=dt);Q.fx=Q.fx.filter(f=>f.t0<f.dur);Q.nums.forEach(n=>n.t+=dt);Q.nums=Q.nums.filter(n=>n.t<1.15);if(Q.faixaQ)Q.faixaQ.t+=dt;
+  Q.salvaT-=dt;if(Q.salvaT<=0){Q.salvaT=12;guardaBoss();if(Q.sujo){anota();Q.sujo=false}enviaQuest(true).then(ok=>{if(T!=Q)return;const pc=save&&save.dados&&aberto(save);Q.pausa=!!pc;Q.semRede=!ok&&!pc})}
+  Q.hudT-=dt;hudRapido(Q);if(Q.hudT<=0){Q.hudT=.5;hudQ()}
+  try{desenhaQ(Q,dt)}catch(e){console.error(e)}
+}
+/** A próxima masmorra começa sozinha, em outro lugar */
+async function novaMasmorra(Q){enviaQuest();const v=Q.l[0];await abreQuest(false)}
+/** Nível e XP de cada um dos 4, para contar no fim quanto cada um ganhou */
+function retratoXP(){const d=agoraQ();return Object.fromEntries(BASES.filter(b=>d.herois[b]).map(b=>[b,{n:+d.herois[b].nivel,seg:+d.herois[b].seg}]))}
+function subiram(Q){
+  const d=agoraQ();return el("div",{class:"qs-sub"},...BASES.filter(b=>d.herois[b]).map(b=>{
+    const h=d.herois[b],a=Q.antes[b]||{n:+h.nivel,seg:+h.seg};let xp=h.seg-a.seg;for(let n=a.n;n<h.nivel;n++)xp+=segundos(n);const s=h.nivel-a.n;
+    return el("div",{},foto(h.id),el("b",{},s>0?`+${s} ${s>1?"níveis":"nível"}`:"Nível "+h.nivel),el("small",{},s>0?`${a.n} para ${h.nivel}`:""),el("small",{class:"xp"},xp>=1?"+"+relogio(xp)+" de XP":"Sem XP"),estado(h,b)?el("small",{class:"par1"},"Parado: abra ele"):null)}));
+}
+function fimDoBoss(Q){
+  cancelAnimationFrame(Q.raf);const w=Q_MUNDIAIS[Q.boss.id],g=Q.ganhou;
+  const x=el("div",{class:"qs-fim"},el("h2",{},w.nome+" caiu!"),el("p",{},"+3 tokens, +"+mil(15*basico(save.dados))+" de ouro e +"+relogio(g.xp)+" de XP."),subiram(Q),el("div",{class:"par"},el("button",{onclick:()=>fechaQuest()},"Voltar"),el("button",{class:"forte",onclick:()=>abreQuest()},"Ir para a quest")));
+  $("luta").append(x);
+}
+
+// ---------- desenho do que fica por cima da cena
+function desenhaQ(Q,dt){
+  const c=$("lt-c"),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+  const g=Q.g3,x=c.getContext("2d");g.desenhaQ(r,dt);x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,r.height);x.textAlign="center";x.lineJoin="round";
+  const passo=Math.abs(g.tela(10,6).x-g.tela(0,6).x)/10;
+  for(const m of [...Q.m,...Q.alvos])if(m.vida>0&&m.vida<m.max&&!m.chefe){const p=g.tela(m.x,m.y,m.elite?4:m.cristal?3.4:2.7),l=passo*(m.elite?1.6:.95);x.fillStyle="#0b0807";x.fillRect(p.x-l/2-1,p.y-1,l+2,6);x.fillStyle=m.elite?"#ffb03a":m.cristal?Q.k.runa:"#e2503a";x.fillRect(p.x-l/2,p.y,l*m.vida/m.max,4)}
+  if(Q.guard){const m=Q.guard,p=g.tela(m.x,m.y,4),l=passo*2;x.fillStyle="#0b0807";x.fillRect(p.x-l/2-1,p.y-1,l+2,8);x.fillStyle="#5af0a0";x.fillRect(p.x-l/2,p.y,l*m.vida/m.max,6)}
+  const eu=g.tela(Q.l[0].x,Q.l[0].y,3.7);x.fillStyle="#ffd97a";x.strokeStyle="#1b0f24";x.lineWidth=3;x.beginPath();x.moveTo(eu.x-7,eu.y-9);x.lineTo(eu.x+7,eu.y-9);x.lineTo(eu.x,eu.y);x.closePath();x.stroke();x.fill();
+  for(const n of Q.nums){const p=g.tela(n.x,n.y,3.1),z=passo*(/^\d/.test(n.s)?n.g?.82:.5:n.g?.56:.42)*(n.t<.12?.6+n.t*5:n.t<.2?1.2-(n.t-.12)*2.5:1);x.font=`900 ${z}px Nunito`;x.globalAlpha=Math.min(1,(1.15-n.t)*3);const m=x.measureText(n.s).width/2+6,nx=cad(p.x,m,r.width-m),ny=Math.max(z,p.y-passo*n.t*1.1);x.strokeStyle="#1b0f24";x.lineWidth=z*.24;x.strokeText(n.s,nx,ny);x.fillStyle=n.cor;x.fillText(n.s,nx,ny)}
+  if(Q.toque){Q.toque.t+=dt*4;if(Q.toque.t<1){x.globalAlpha=1-Q.toque.t;x.strokeStyle="#ffd97a";x.lineWidth=3;x.beginPath();x.arc(Q.toque.x-r.left,Q.toque.y-r.top,8+26*Q.toque.t,0,7);x.stroke()}else Q.toque=null}
+  x.globalAlpha=1;
+}
+function chaoQuest(x,s){
+  const Q=T,nada=[];
+  for(const a of Q.avisos){const u=1-a.t/a.total;area(x,a.sh,a.cor,.24,1);area(x,a.sh,a.cor,.3,a.sh.k=="linha"?1:Math.max(.05,u))}
+  if(Q.chefe&&Q.prova&&Q.prova.tipo=="golpe"){const u=1-Q.prova.t/Q.prova.dura;area(x,{k:"circulo",c:Q.chefe,r:5.6},"#ff5a3a",.16,1);area(x,{k:"circulo",c:Q.chefe,r:5.6*Math.max(.05,u)},"#ff5a3a",.25,1)}
+  for(const f of Q.fx){const u=f.t0/f.dur;if(f.t=="golpe"){if(f.slot=="s2")area(x,f.sh,f.cor,.32*(1-u),1);else if(u<.35)area(x,f.sh,f.cor,.16+u*.6,1);else golpe(x,f,(u-.35)/.65,nada)}
+    else if(f.t=="bum"){luz(x,f.cor,f.p.x,f.p.y,f.r*(1+u),1-u)}}
+  Q.l.forEach((h,i)=>{const cor=i?"#4ac8ff":"#ffd97a";x.globalAlpha=i?.45:.95;x.strokeStyle=cor;x.lineWidth=i?.06:.09;x.beginPath();x.arc(h.x,h.y,.56,0,7);x.stroke();x.globalAlpha=1});
+  if(Q.l[0].manual){const p=q_cabe(Q.l[0].manual);x.strokeStyle="#ffd97a";x.lineWidth=.07;x.beginPath();x.arc(p.x,p.y,.3+.06*Math.sin(s*9),0,7);x.stroke()}
+}
+
+// ---------- painel em volta
+function hudRapido(Q){
+  const h=Q.l[0],f=$("qs-furia");f.firstChild.style.width=100*Q.impeto+"%";const cheia=Q.impeto>.97;if(f.dataset.c!=String(cheia)){f.dataset.c=String(cheia);f.classList.toggle("cheia",cheia)}
+  for(const b of $("qs-sk").children){const q=b.dataset.s,v=q=="ult"?1-h.carga:h.cd[q]/Q_RECARGA[q];b.children[1].style.transform=`scaleY(${cad(v,0,1)})`;b.classList.toggle("cheia",q=="ult"&&v<=0)}
+  const t=Q.pausa?"O jogo está aberto no PC. Feche o jogo para continuar aqui.":q_objetivo(Q),o=$("qs-obj");if(o.textContent!=t)o.textContent=t;
+  const bv=$("qs-bv"),c=Q.chefe&&Q.tipo=="chefe"&&Q.estado!="anda"?Q.chefe:null;bv.hidden=!c;if(c){bv.firstChild.style.width=100*Math.max(0,c.vida/c.max)+"%";const n=Q.boss?Q_MUNDIAIS[Q.boss.id].nome:Q_MONS[c.id].n;if(bv.lastChild.textContent!=n)bv.lastChild.textContent=n;bv.classList.toggle("escudo",!!c.blindado)}
+  const pv=$("qs-pv"),p=Q.prova;pv.hidden=!p;if(p){pv.firstChild.style.width=100*(1-p.falta/p.total)+"%";const n=(p.tipo=="escudo"?"Quebre o escudo: ":"Pare o golpe: ")+Math.ceil(p.t)+" s";if(pv.lastChild.textContent!=n)pv.lastChild.textContent=n}
+}
+function hudQ(tudo){
+  const Q=T;if(!Q||!save||!save.dados)return;const d=agoraQ(),b=d.ativo,h=d.herois[b],f=H[h.id],e=estado(h,b),w=Q_MUNDIAIS[q_boss()],feito=bossFeito().feito;
+  $("qs-nome").textContent=`${f.n}, tier ${f.t}${h.ren?" +"+h.ren:""}, nível ${h.nivel}`;$("qs-cofre").textContent=`${mil(d.cofre.ouro)} ouro, ${mil(d.cofre.tokens)} tokens`;$("qs-xp").style.width=Math.min(100,100*h.seg/segundos(h.nivel))+"%";
+  const chH=JSON.stringify([b,BASES.map(x=>d.herois[x]&&[d.herois[x].id,estado(d.herois[x],x)]),Q.trocando]);
+  if(Q.chH!=chH){Q.chH=chH;$("qs-her").replaceChildren(...BASES.filter(x=>d.herois[x]).map(x=>el("button",{class:"qs-h","aria-pressed":String(x==b),"aria-label":H[d.herois[x].id].n,disabled:!!Q.trocando,onclick:()=>trocaHeroi(x)},foto(d.herois[x].id),estado(d.herois[x],x)?el("i"):null)))}
+  const chA=JSON.stringify([e,b,h.id,Q.certo,ocupado,Q.agindo]);
+  if(Q.chA!=chA){Q.chA=chA;const lib=!Q.agindo;$("qs-acao").replaceChildren(...(!e?[]:[el("div",{class:"qs-esp"},el("span",{},evoluir(h)?"Pronto para evoluir":guardiao(h)?"Guardião do nível "+(limite(h)+1):"Pronto para renascer"),
+    evoluir(h)?el("button",{class:"forte",disabled:!lib,onclick:()=>escolheEvolucao(h,b)},"Escolher"):guardiao(h)?el("button",{class:"forte",disabled:!lib,onclick:()=>agora(passaGuardiao(b))},"Passar direto"):
+    el("button",{class:"forte",disabled:!lib,onclick:()=>{if(Q.certo=="r"){Q.certo="";agora(renasce(b))}else{Q.certo="r";hudQ()}}},Q.certo=="r"?"Confirmar":"Renascer"))]))}
+  const chP=JSON.stringify([Q.mundial,feito,Q.certo=="p",Math.floor(q_falta()/60),Q.venceu]);
+  if(Q.chP!=chP&&!Q.venceu){Q.chP=chP;$("qs-par").replaceChildren(
+    Q.mundial?el("button",{onclick:()=>{if(Q.certo=="p"){Q.certo="";q_passa(Q)}else{Q.certo="p";hudQ();setTimeout(()=>{if(T==Q&&Q.certo=="p"){Q.certo="";hudQ()}},3000)}}},Q.certo=="p"?"Confirmar":"Vencer direto"):el("button",{onclick:()=>{if(!Q.pausa)q_passa(Q)}},"Passar a fase"),
+    Q.mundial?el("button",{onclick:()=>abreQuest()},"Voltar à quest"):el("button",{class:feito?"":"forte",disabled:feito,onclick:()=>abreQuest(true)},feito?"Boss em "+relogio(q_falta()):"Boss mundial"))}
+}
+/** Guardião, evolução e renascimento sem sair da quest: primeiro o que ela rendeu vai para o save */
+async function agora(acao){
+  const Q=T;if(!Q||Q.agindo)return "";Q.agindo=true;hudQ();let tx="";
+  if(await esperaEnvio())tx=await faz(acao);if(T==Q){Q.agindo=false;q_diz(Q,tx?tx.split("!")[0]+"!":"Não deu agora",tx?tx.split("!").slice(1).join("!").trim():"Tente de novo",tx?"#ffd25e":"#ff9a8a");
+    const id=save.dados.herois[save.dados.ativo].id;if(id!=Q.l[0].id)await poeHeroi(Q,id);hudQ()}
+  return tx;
+}
+async function trocaHeroi(b){const Q=T;if(!Q||Q.trocando||b==save.dados.ativo)return;Q.trocando=true;hudQ();guardaBoss();if(await esperaEnvio())await faz(poeNaQuest(b));if(T!=Q)return;await poeHeroi(Q,save.dados.herois[save.dados.ativo].id);Q.trocando=false;hudQ()}
+async function poeHeroi(Q,id){
+  try{await Q.g3.troca(id)}catch(e){return}if(T!=Q)return;const v=Q.l[0],h=q_heroi(id,+save.dados.herois[save.dados.ativo].ren||0,false,v.x,v.y);h.ang=v.ang;h.carga=v.carga;Q.l[0]=h;
+  for(const b of $("qs-sk").children){const s=h.f.s[b.dataset.s];b.firstChild.src="data:image/webp;base64,"+IC[s.i];b.setAttribute("aria-label",s.n)}
+}
+function escolheEvolucao(h,b){
+  const Q=T,f=H[h.id],x=el("div",{class:"qs-fim qs-evo"},el("h2",{},"Evoluir para o tier "+(f.t+1)),el("div",{class:"opcoes"},...f.e.map(i=>el("div",{class:"op"},corpoDe(i),el("strong",{},H[i].n),el("small",{},H[i].p),el("button",{class:"forte",onclick:()=>{x.remove();agora(evolui(b,h.id,i))}},"Passar direto")))),el("button",{class:"leve",onclick:()=>x.remove()},"Agora não"));
+  $("luta").append(x);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&T&&T.quest){guardaBoss();anota();enviaQuest()}});
 
 
 // ---------- começo
@@ -1038,7 +1550,7 @@ $("sai").addEventListener("click",sai);
     if(q.get("code")&&v)try{ok=aceita(await pede("POST","/auth/v1/token?grant_type=pkce",{auth_code:q.get("code"),code_verifier:v}))}catch(e){}
     if(!ok)diz("O login não foi concluído. Tente de novo.","ruim");
   }
-  pinta();await atualiza();
+  pinta();await atualiza();sobraDaQuest();
   setInterval(()=>{if(!document.hidden)atualiza()},5000);
   setInterval(()=>{if(!document.hidden&&save&&sessao)pinta()},1000);
 })();
