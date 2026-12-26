@@ -194,10 +194,11 @@ function segundos(n){
 const limite=h=>Math.min(250*(h.guardioes+1)-1,MAX);
 const melhoria=(d,i)=>+((d.cofre.melhorias||{})[i]||0);
 function ritmo(h,d=save.dados){const f=H[h.id];return (1+.1*h.ren)*(f.r=="ar"?1.1:1)*(1+.02*melhoria(d,"mestre"))*(1+(f.x||0)/100)}
-function anda(h,seg){
+function anda(h,seg){ // devolve quanto andou de verdade: parado no guardião, nada
   h.seg+=seg;
   while(h.nivel<limite(h)&&h.seg>=segundos(h.nivel)){h.seg-=segundos(h.nivel);h.nivel++}
-  if(h.nivel>=limite(h))h.seg=Math.min(h.seg,segundos(h.nivel));
+  if(h.nivel>=limite(h)&&h.seg>segundos(h.nivel)){seg-=h.seg-segundos(h.nivel);h.seg=segundos(h.nivel)}
+  return Math.max(0,seg);
 }
 function basico(d){
   const c=d.cofre;c.melhor=Math.max(c.melhor||1,...Object.values(d.herois).map(h=>h.nivel));
@@ -206,7 +207,8 @@ function basico(d){
 function passa(d){ // o tempo desde o último save, para os 4 heróis e o ouro
   const agora=Date.now()/1000,t=Math.min(Math.max(agora-d.visto,0),86400+14400*melhoria(d,"armazem"));
   d.visto=Math.max(agora,d.visto);
-  for(const b in d.herois)if(H[d.herois[b].id])anda(d.herois[b],t*ritmo(d.herois[b],d)*(d.ativo==b?1:.1));
+  const a=d.herois[d.ativo],foi=H[a.id]?anda(a,t*ritmo(a,d)):0; // os outros andam 10% do que o principal andou
+  for(const b in d.herois)if(b!=d.ativo&&H[d.herois[b].id])anda(d.herois[b],foi*.1);
   d.cofre.ouro=+d.cofre.ouro+basico(d)*(1+.05*melhoria(d,"bolsa"))*t/60;
   return d;
 }
@@ -233,7 +235,7 @@ const renasce=b=>d=>{
 const poeNaQuest=b=>d=>d.ativo==b?"":(d.ativo=b,`${H[d.herois[b].id].n} está na quest.`);
 const guardiao=h=>h.nivel<MAX&&h.nivel>=limite(h)&&h.seg>=segundos(h.nivel)-.001;
 const evoluir=h=>H[h.id].t<7&&h.nivel>=EVOLUI[H[h.id].t];
-function falta(h,n,b){let s=-h.seg;for(let i=h.nivel;i<n;i++)s+=segundos(i);return Math.max(0,s)/ritmo(h)/(save.dados.ativo==b?1:.1)}
+function falta(h,n,b){let s=-h.seg;for(let i=h.nivel;i<n;i++)s+=segundos(i);return Math.max(0,s)/(save.dados.ativo==b?ritmo(h):.1*ritmo(save.dados.herois[save.dados.ativo]))}
 function estado(h,b){
   if(evoluir(h))return "Pode evoluir";
   if(guardiao(h))return "Guardião esperando";
