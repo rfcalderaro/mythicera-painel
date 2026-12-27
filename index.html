@@ -276,10 +276,10 @@ function estado(h,b){
 // ---------- tela
 // os modelos, as arenas e o motor 3D moram ao lado da página; o painel do PC busca no endereço do celular
 const BASE=LOCAL&&!window.TESTE3D?"https://rfcalderaro.github.io/mythicera-painel/":"",BASE3D=BASE+"3d/";
-let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798376257";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
+let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798383369";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
 const prazo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error("demorou")),ms))]);
 document.documentElement.style.setProperty("--cena",`url("${new URL(BASE3D+"a_coliseu.webp",location.href)}")`);
-const IC=i=>BASE3D+"i_"+i+".webp?1798376257";
+const IC=i=>BASE3D+"i_"+i+".webp?1798383369";
 const classe=id=>el("img",{class:"cl",src:"data:image/webp;base64,"+CLASSE[H[id].r],alt:RACAS[H[id].r].nome,title:RACAS[H[id].r].nome});
 const foto=id=>el("img",{src:"data:image/webp;base64,"+H[id].i,alt:""});
 const corpoDe=id=>el("img",{src:BASE3D+"c_"+id+".webp",alt:"",onerror(){this.onerror=null;this.src="data:image/webp;base64,"+H[id].i}});
@@ -453,7 +453,7 @@ function lutador(id,x,y,o={}){
   const f=H[id],r=RACAS[f.r],v=Math.round(800*(1+r.vida)),t=f.t,n=o.ren||0;
   return {id,f,r,x,y,vida:v,max:v,carga:0,cd:{s1:0,s2:0,s3:0},st:{},
     forca:(t<=6?.9+.1*t/6:1.05)*(1+.01*n)*(o.forca||1),casca:(t<=6?1.1-.1*t/6:.95)*Math.pow(.99,n)*(o.casca||1),dor:o.dor||1,
-    rel:o.rel||null,golpes:0,levou:0,drag:0,ultT:0,firme:0,reviveu:false,revRel:false};
+    rel:o.rel||null,golpes:0,levou:0,drag:0,ultT:0,firme:0,seguidos:0,reviveu:false,revRel:false};
 }
 const passivaV=(l,id)=>l.f.pa.id==id?+l.f.pa.valor:0;
 function vale(L,l,al,q,slot){
@@ -580,7 +580,7 @@ function rodada(L,planos){
     else if(eu.st.Cegueira||(l[1-i].st.Invisível&&pl.slot!="s2"))m=mais(eu,gira(d,(Math.random()<.5?-1:1)*(.25+Math.random()*.4)),q*(.75+Math.random()*.5));
     return {slot:pl.slot,mira:m};
   });
-  planos.forEach((pl,i)=>{if(!pl)return;if(pl.slot=="ult"){l[i].carga=0;l[i].ultT=2}else l[i].cd[pl.slot]=pl.slot=="s3"?3:2});
+  planos.forEach((pl,i)=>{if(!pl)return;l[i].seguidos=pl.slot=="s2"?l[i].seguidos+1:0;if(pl.slot=="ult"){l[i].carga=0;l[i].ultT=2}else l[i].cd[pl.slot]=pl.slot=="s3"?3:pl.slot=="s2"?0:2});      // o avanço fica livre em toda rodada, para desviar (Rodrigo, 27/12)
   const minhas=L.coisas.length;
   // 1) avanços, juntos
   const av=planos.map((pl,i)=>pl&&pl.slot=="s2"?forma(l[i],"s2",pl.mira):null),antes=l.map(x=>({x:x.x,y:x.y}));
@@ -687,6 +687,7 @@ function age(L,c){
 
 // ---------- cabeça da IA: 0 fácil, 1 normal, 2 difícil, 3 guardião
 const IAS=[{erro:.9,tonto:.4,olho:.4},{erro:.45,tonto:.18,olho:.8},{erro:.15,tonto:.04,olho:1.1},{erro:.6,tonto:.24,olho:.6}];
+const CANSA=55;      // a IA não passa a luta só avançando: cada avanço seguido vale menos
 function pensa(L,i,nivel){
   const eu=L.l[i],al=L.l[1-i],n=IAS[nivel];if(eu.st.Atordoado)return null;
   const corpo=eu.f.at.t=="corpo",ideal=corpo?1.2:4;
@@ -705,7 +706,7 @@ function pensa(L,i,nivel){
   if(podeUsar(eu,"s2")){const q=alcanceAvanco(eu);
     for(let k=0;k<16;k++)for(const f of [.55,1]){
       const p=dentro(mais(eu,gira({x:0,y:1},k*Math.PI/8),q*f)),sh=forma(eu,"s2",p),b=pega(sh,al)>=0?eu.f.s.s2.d:0;
-      op.push({v:b+12+(perigoEm(L,eu)-perigoEm(L,p))*n.olho+(aqui-risco2(al,eu,p,aqui))*.55-Math.abs(longe(p,al)-ideal)*5+Math.abs(longe(eu,al)-ideal)*5,slot:"s2",mira:p})}
+      op.push({v:b+12-CANSA*eu.seguidos+(perigoEm(L,eu)-perigoEm(L,p))*n.olho+(aqui-risco2(al,eu,p,aqui))*.55-Math.abs(longe(p,al)-ideal)*5+Math.abs(longe(eu,al)-ideal)*5,slot:"s2",mira:p})}
   }
   for(const o of op)o.v=o.v*(1+(Math.random()*2-1)*n.erro)+Math.random()*4;
   op.sort((a,b)=>b.v-a.v);const o=op[0];if(!o)return null;
