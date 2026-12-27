@@ -226,9 +226,19 @@ function basico(d){
   const c=d.cofre;c.melhor=Math.max(c.melhor||1,...Object.values(d.herois).map(h=>h.nivel));
   return GANHO.filter(x=>c.melhor>=x[0]).pop()[1];
 }
+const VIT=[2,6,12,20,30,42,55,69,84,100];
+function maestria(d,id,t){ // 1 hora de quest vale um nível de maestria do herói ativo, como em maestria.gd
+  const g=d.maestria=d.maestria||{},m=g[id]=g[id]||{p:0,a:[]};m.p=+m.p||0;
+  for(let n=VIT.filter(x=>m.p>=x).length;t>0&&n<10;n++){
+    const de=n?VIT[n-1]:0,falta=(VIT[n]-m.p)/(VIT[n]-de)*3600;
+    if(t<falta){m.p+=t/3600*(VIT[n]-de);break}
+    t-=falta;m.p=VIT[n];
+  }
+}
 function passa(d,quest=false){ // o tempo desde o último save, para os 4 heróis e o ouro
   const agora=Date.now()/1000,t=Math.min(Math.max(agora-d.visto,0),86400+14400*melhoria(d,"armazem"));
   d.visto=Math.max(agora,d.visto);
+  maestria(d,d.herois[d.ativo].id,t);
   const a=d.herois[d.ativo],foi=H[a.id]?anda(a,t*ritmo(a,d)*(1+(quest&&t<60?bonusAberto(d):0))):0; // os outros andam 10% do que o principal andou
   for(const b in d.herois)if(b!=d.ativo&&H[d.herois[b].id])anda(d.herois[b],foi*.1);
   d.cofre.ouro=+d.cofre.ouro+basico(d)*(1+.05*melhoria(d,"bolsa"))*t/60;
@@ -276,10 +286,10 @@ function estado(h,b){
 // ---------- tela
 // os modelos, as arenas e o motor 3D moram ao lado da página; o painel do PC busca no endereço do celular
 const BASE=LOCAL&&!window.TESTE3D?"https://rfcalderaro.github.io/mythicera-painel/":"",BASE3D=BASE+"3d/";
-let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798394174";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
+let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798401750";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
 const prazo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error("demorou")),ms))]);
 document.documentElement.style.setProperty("--cena",`url("${new URL(BASE3D+"a_coliseu.webp",location.href)}")`);
-const IC=i=>BASE3D+"i_"+i+".webp?1798394174";
+const IC=i=>BASE3D+"i_"+i+".webp?1798401750";
 const classe=id=>el("img",{class:"cl",src:"data:image/webp;base64,"+CLASSE[H[id].r],alt:RACAS[H[id].r].nome,title:RACAS[H[id].r].nome});
 const foto=id=>el("img",{src:"data:image/webp;base64,"+H[id].i,alt:""});
 const corpoDe=id=>el("img",{src:BASE3D+"c_"+id+".webp",alt:"",onerror(){this.onerror=null;this.src="data:image/webp;base64,"+H[id].i}});
@@ -774,7 +784,7 @@ function abreLuta(o){
   const g=o.tipo=="guardiao"||o.tipo=="evolucao",meu=o.tipo=="ia"?{}:equipado(o.base),ele={ren:0};
   if(g){const h=save.dados.herois[o.base],x=Math.min(1,h.guardioes/11),aj=Math.min(.4,.08*(perdeu[o.base]||0));
     ele.forca=(.66+.08*x)*(H[o.rival].at.t!="corpo"?.92:1)*(1-aj);ele.casca=(1.55-.2*x)*(1+aj);ele.ren=+h.ren||0;o.nivel=3}
-  else if(o.tipo=="livre"){ele.forca=1.1;ele.casca=.9}
+  else if(o.tipo=="livre"){ele.forca=1.1;ele.casca=.9;ele.ren=+save.dados.herois[o.base].ren||0}
   const chao=sorte(Object.keys(AR)),L=novaLuta(lutador(o.eu,LARG/2,ALT-2.9,meu),lutador(o.rival,LARG/2,2.9,ele),chao);
   if(T)larga3d();
   T={o,L,arr:null,mira:{x:LARG/2,y:2.9},fase:"escolhe",chao,cena:structuredClone(L.cena),part:[],fila:[],fx:[],nums:[],vis:L.l.map(l=>({x:l.x,y:l.y,vida:l.vida,treme:0})),coisas:[],vel:o.tipo=="ia"?1:1,falta:TEMPO,ant:0,auto:o.tipo=="ia",msg:""};
