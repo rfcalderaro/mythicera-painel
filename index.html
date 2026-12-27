@@ -262,19 +262,10 @@ function basico(d){
   const c=d.cofre;c.melhor=Math.max(c.melhor||1,...Object.values(d.herois).map(h=>h.nivel));
   return GANHO.filter(x=>c.melhor>=x[0]).pop()[1];
 }
-const VIT=[2,6,12,20,30,42,55,69,84,100];
-function maestria(d,id,t){ // 1 hora de quest vale um nível de maestria do herói ativo, como em maestria.gd
-  const g=d.maestria=d.maestria||{},m=g[id]=g[id]||{p:0,a:[]};m.p=+m.p||0;
-  for(let n=VIT.filter(x=>m.p>=x).length;t>0&&n<10;n++){
-    const de=n?VIT[n-1]:0,falta=(VIT[n]-m.p)/(VIT[n]-de)*3600;
-    if(t<falta){m.p+=t/3600*(VIT[n]-de);break}
-    t-=falta;m.p=VIT[n];
-  }
-}
+const VIT=[10,30,60,100,150,210,275,345,420,500];   // pontos de maestria por nível, como em maestria.gd: só guardião e PVP do PC contam
 function passa(d,quest=false){ // o tempo desde o último save, para os 4 heróis e o ouro
   const agora=Date.now()/1000,t=Math.min(Math.max(agora-d.visto,0),86400+14400*melhoria(d,"armazem"));
   d.visto=Math.max(agora,d.visto);
-  maestria(d,d.herois[d.ativo].id,t);
   const a=d.herois[d.ativo],foi=H[a.id]?anda(a,t*ritmo(a,d)*(1+(quest&&t<60?bonusAberto(d):0))):0; // os outros andam 10% do que o principal andou
   for(const b in d.herois)if(b!=d.ativo&&H[d.herois[b].id])anda(d.herois[b],foi*.1);
   d.cofre.ouro=+d.cofre.ouro+basico(d)*(1+.05*melhoria(d,"bolsa"))*t/60;
@@ -322,10 +313,10 @@ function estado(h,b){
 // ---------- tela
 // os modelos, as arenas e o motor 3D moram ao lado da página; o painel do PC busca no endereço do celular
 const BASE=LOCAL&&!window.TESTE3D?"https://rfcalderaro.github.io/mythicera-painel/":"",BASE3D=BASE+"3d/";
-let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798405427";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
+let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798409679";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
 const prazo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error("demorou")),ms))]);
 document.documentElement.style.setProperty("--cena",`url("${new URL(BASE3D+"a_coliseu.webp",location.href)}")`);
-const IC=i=>BASE3D+"i_"+i+".webp?1798405427";
+const IC=i=>BASE3D+"i_"+i+".webp?1798409679";
 const classe=id=>el("img",{class:"cl",src:"data:image/webp;base64,"+CLASSE[H[id].r],alt:RACAS[H[id].r].nome,title:RACAS[H[id].r].nome});
 const foto=id=>el("img",{src:"data:image/webp;base64,"+H[id].i,alt:""});
 const corpoDe=id=>el("img",{src:BASE3D+"c_"+id+".webp",alt:"",onerror(){this.onerror=null;this.src="data:image/webp;base64,"+H[id].i}});
@@ -385,7 +376,7 @@ const TORRE_T={fogo:["#ff7a2a","Queimadura"],agua:["#4ab4f0","Lentidão"],vento:
 const POCAS={"Queimadura":"#ff7a2a","Veneno":"#8fd13a","Lentidão":"#8a94b8","Cegueira":"#e8e2c0","Fraqueza":"#b06ad8","Vulnerável":"#f0507a","Silêncio":"#5a6ad0","Escudo":"#5be3c0"};
 const DIZ_ARENA={coliseu:"Um soldado vai cruzar a arena: saia do caminho",dojo:"Piso liso: o avanço vai 35% mais longe",campo:"Flechas vão cair na faixa marcada",torre:"Tempestades vão cair nos círculos",floresta:"Pisar em uma poça dá o efeito dela",biblioteca:"Os livros param tiros e avanços",laboratorio:"Os frascos vão explodir",teatro:"No holofote, o ultimate carrega mais rápido",oficina:"As engrenagens levam quem está em cima",olimpo:"Raios vão cair nos pontos marcados",atlantida:"Uma onda vai varrer a faixa marcada",submundo:"Zumbis: um golpe acaba com eles"};
 // o segundo efeito de cada arena (4.3), que reveza com o primeiro
-const DIZ_NOVO={coliseu:"Baú: o primeiro a chegar ganha cura, escudo ou fúria",dojo:"Gongo: fique longe ou avance na hora",campo:"A catapulta vai lançar pedras nos círculos",torre:"Portais: entrar em um sai no outro",floresta:"Raízes vão brotar nas faixas",biblioteca:"O livro vai soltar páginas nas faixas",laboratorio:"Poção gigante: quem beber fica maior e mais forte",teatro:"Máscaras: o lado verde cura, o vermelho fere",oficina:"As prensas vão descer nos círculos",atlantida:"O redemoinho puxa para o meio",submundo:"Anel de fogo: fique dentro do círculo"};
+const DIZ_NOVO={coliseu:"Baú: o primeiro a chegar ganha cura, escudo ou fúria",dojo:"Gongo: fique longe ou avance na hora",campo:"As catapultas vão lançar pedras nos círculos",torre:"Portais: entrar em um sai no outro",floresta:"Raízes vão brotar nas faixas",biblioteca:"O livro vai soltar páginas nas faixas",laboratorio:"Poção gigante: quem beber fica maior e mais forte",teatro:"Máscaras: o lado verde cura, o vermelho fere",oficina:"As prensas vão descer nos círculos",atlantida:"O redemoinho puxa para o meio",submundo:"Anel de fogo: fique dentro do círculo"};
 let CENA=null;                                  // a cena da luta atual: {tema,blocos,discos,luz,pocas,zumbis,perigo}
 const embaralha=l=>l.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 function lugares(n,r,sep){const l=[];for(let i=0;i<n;i++)for(let t=0;t<40;t++){const p={x:r*.7+Math.random()*(LARG-r*1.4),y:r*.7+Math.random()*(ALT-r*1.4)};if(l.every(q=>longe(p,q)>sep)){l.push(p);break}}return l}
@@ -397,7 +388,7 @@ function novaCena(tema){
   if(tema=="teatro")c.luz={x:LARG/2,y:ALT/2,r:1.35};
   return CENA=c;
 }
-const RITMO={coliseu:2,campo:2,torre:2,floresta:3,laboratorio:2,olimpo:1,atlantida:2,submundo:2,dojo:2,biblioteca:2,teatro:2,oficina:2};
+const RITMO={coliseu:2,campo:1,torre:2,floresta:3,laboratorio:2,olimpo:1,atlantida:2,submundo:2,dojo:2,biblioteca:2,teatro:2,oficina:2};
 /** Prepara o que vai acontecer na rodada n */
 function avisa(L){
   const c=L.cena;c.perigo=null;c.novo=c.diz="";if(!RITMO[c.tema]||L.rodada<2||L.rodada%RITMO[c.tema])return;
@@ -405,7 +396,7 @@ function avisa(L){
   c.vez++;if(DIZ_NOVO[c.tema]&&(c.vez%2==0||SO_NOVO.includes(c.tema)))return avisaNovo(L,c);
   switch(c.tema){
     case"coliseu":{const y=2+Math.random()*(ALT-4),s=sorte([0,1]),a={x:-1,y},b={x:LARG+1,y:cad(y+(Math.random()-.5)*5,1.5,ALT-1.5)};c.perigo={d:75,cor:"#ff5a3a",sh:[{k:"linha",segs:[s?[a,b]:[b,a]],w:.8},{k:"linha",segs:[[{x:LARG/2+(Math.random()-.5)*6,y:-1},{x:LARG/2+(Math.random()-.5)*6,y:ALT+1}]],w:.8}]};break}
-    case"campo":c.perigo={d:60,cor:"#ff5a3a",sh:[faixa(1.1)]};break;
+    case"campo":c.perigo={d:36,cor:"#ff5a3a",sh:[faixa(1.1)]};break;
     case"atlantida":c.perigo={d:45,cor:"#d8faff",sh:[faixa(1.5,(Math.random()-.5)*.5)],lado:sorte([-1,1])};break;
     case"olimpo":c.perigo=roda(7,1,2.1,32,"#ffd23a");break;
     case"laboratorio":c.perigo=roda(6,1.1,2.5,80,"#8fd13a");break;
@@ -423,7 +414,7 @@ function avisaNovo(L,c){
     case"laboratorio":c.mimo={k:"pocao",n:2,r:.9,...lugares(1,3,0)[0]};break;
     case"torre":c.portais=[-1,1].map((v,i,l)=>({x:LARG/2+v*(1.5+Math.random()*2),y:ALT/2+v*(1.8+Math.random()*2.2)*(c.vez%4?1:-1),r:.9,n:3}));break;
     case"dojo":c.perigo={d:45,cor:"#ffd07a",sh:[bola_(meio,3.3)]};break;
-    case"campo":c.perigo={d:60,cor:"#ff8a3a",sh:[bola_(perto(1.5),1.5),bola_(lugares(1,2,0)[0],1.5)]};break;
+    case"campo":c.perigo={d:36,cor:"#ff8a3a",sh:[bola_(perto(1.5),1.5),...lugares(2,2,3).map(p=>bola_(p,1.5))]};break;
     case"floresta":c.perigo={d:80,cor:"#8fd13a",sh:[0,1].map(()=>{const g=Math.random()*3.14,p=perto(2.5),d={x:Math.cos(g),y:Math.sin(g)};return {k:"linha",segs:[[mais(p,d,-9),mais(p,d,9)]],w:.6}})};break;
     case"biblioteca":{const g=Math.random()*6.28;c.perigo={d:36,cor:"#c89aff",sh:[{k:"linha",w:.45,segs:[0,1,2,3,4,5].map(i=>{const d={x:Math.cos(g+i*1.047),y:Math.sin(g+i*1.047)},a=mais(meio,d,.5);return [a,barra(a,mais(meio,d,7),0)]})}]};break}
     case"teatro":{const s=sorte([-1,1]);c.perigo={d:34,cor:"#ff5a48",sh:[{k:"meio",lado:s}],bom:-s};break}
@@ -1251,7 +1242,7 @@ const Q_EL={agua:"#4ab4f0",fogo:"#ff7a2a",mente:"#c060ff",veneno:"#8fd13a",pedra
 const Q_TIPOS={corpo:{vida:110,vel:3.7,alc:2.4,pre:.5,pausa:1.3,e:.92},veloz:{vida:55,vel:5.6,alc:2,pre:.32,pausa:1,e:.74},tiro:{vida:70,vel:3.3,alc:11,pre:.55,pausa:1.9,e:.88},bruto:{vida:230,vel:2.5,alc:3.4,pre:.95,pausa:1.9,e:1.32}};
 const Q_DIZ={entrada:"Vença os monstros da entrada",luta:"Vença os monstros",elite:"Vençam o campeão",chefe:"Vença o chefe"};
 const Q_XP={monstro:1.5,bau:15,chefe:25,skill:3,cristal:3},Q_SKILLS_BAU=12,Q_RECARGA={s1:2.3,s2:1.6,s3:4.6},Q_VIDA=3.4;   // Q_VIDA acerta a duração com a medida no PC
-const Q_BLOCO=1800,Q_PARADO=400,Q_RAPIDO=180,Q_FURIA={ataque:.26,s1:.3,s2:.12,s3:.3,ult:.6},Q_DESAFIO={ataque:2,s1:5,s2:2,s3:5,ult:10};
+const Q_BLOCO=1800,Q_ATIVO=300,Q_PARADO=213,Q_RAPIDO=94,Q_VEZES=9.5,Q_FURIA={ataque:.26,s1:.3,s2:.12,s3:.3,ult:.6},Q_DESAFIO={ataque:2,s1:5,s2:2,s3:5,ult:10};
 const Q_CX=5,Q_CY=6,q_acaso=(a,b)=>a+Math.random()*(b-a);
 const q_cabe=p=>{let x=cad(p.x,.1,9.9),y=cad(p.y,-1,13);const c=Math.abs(x-5)+Math.abs(y-6)-10.6;if(c>0){x-=Math.sign(x-5)*c/2;y-=Math.sign(y-6)*c/2}return {x,y}};
 
@@ -1267,7 +1258,8 @@ function q_ordem(ciclo,olha=true){
   if(olha&&q_ordem(ciclo-1,false).at(-1)==l[0])l.splice(1,0,l.shift());
   return l;
 }
-const q_bloco=()=>Math.floor(Date.now()/1000/Q_BLOCO),q_boss=(b=q_bloco())=>q_ordem(Math.floor(b/12))[b%12],q_falta=()=>(q_bloco()+1)*Q_BLOCO-Date.now()/1000;
+const q_bloco=()=>Math.floor(Date.now()/1000/Q_BLOCO),q_boss=(b=q_bloco())=>q_ordem(Math.floor(b/12))[b%12],q_falta=()=>(q_bloco()+1)*Q_BLOCO-Date.now()/1000,q_some=()=>q_bloco()*Q_BLOCO+Q_ATIVO-Date.now()/1000;   // ele fica só os 5 primeiros minutos
+const q_parte=b=>b.n?.5:1;   // a segunda vitória do horário paga metade
 
 // ---- começo
 function q_heroi(id,ren,ia,x,y){
@@ -1515,14 +1507,15 @@ const Q_QUEST_XP=[220,540];
 /** A vida do boss mundial desce pelo tempo e pela fúria, como no PC */
 function q_boss_mundial(Q,dt){
   const c=Q.chefe;if(!c||Q.estado!="luta")return;Q.comboT-=dt;if(Q.comboT<=0)Q.combo=0;
+  if(q_some()<=0||q_bloco()!=Q.boss.b){Q.fugiu=true;Q.estado="fim";Q.t=0;Q.prova=null;Q.avisos=[];return}      // foi embora: o XP que a luta rendeu fica
   const f=q_furia(Q);let r=1/Q_PARADO+(1/Q_RAPIDO-1/Q_PARADO)*f;if(c.blindado)r*=.35;else if(c.tonto>0)r=1/Q_RAPIDO;if(c.nasce<1)r=0;
   Q.boss.p=Math.min(1,Q.boss.p+r*dt);c.vida=c.max*Math.max(.0001,1-Q.boss.p);
-  Q.xpJ+=dt/60*((Q_QUEST_XP[0]+(Q_QUEST_XP[1]-Q_QUEST_XP[0])*f)*5-60);Q.xpT+=dt;if(Q.xpT>=3||Q.boss.p>=1){Q.xpT=0;const n=Math.floor(Q.xpJ);if(n>0){Q.xpJ-=n;q_xp(Q,n,Q.l[0])}}
+  Q.xpJ+=dt/60*((Q_QUEST_XP[0]+(Q_QUEST_XP[1]-Q_QUEST_XP[0])*f)*Q_VEZES*q_parte(Q.boss)-60);Q.xpT+=dt;if(Q.xpT>=3||Q.boss.p>=1){Q.xpT=0;const n=Math.floor(Q.xpJ);if(n>0){Q.xpJ-=n;q_xp(Q,n,Q.l[0])}}
   if(Q.boss.p>=1){c.vida=0;Q.estado="fim";Q.t=0;Q.prova=null;Q.avisos=[];q_ev(Q,"morre",{m:c});q_ev(Q,"venceu_boss")}
 }
 /** Vence a sala na hora, com o XP do que faltava: só no painel do Rodrigo */
 function q_passa(Q){
-  if(Q.mundial){if(Q.estado!="luta")return;q_xp(Q,(1-Q.boss.p)*Q_RAPIDO*(Q_QUEST_XP[1]*5-60)/60,Q.l[0]);Q.boss.p=1;return}
+  if(Q.mundial){if(Q.estado!="luta")return;q_xp(Q,(1-Q.boss.p)*Q_RAPIDO*(Q_QUEST_XP[1]*Q_VEZES*q_parte(Q.boss)-60)/60,Q.l[0]);Q.boss.p=1;return}
   if(Q.estado=="anda")q_comeca(Q);if(Q.estado!="luta")return;
   for(const m of Q.m)if(m.vida>0)q_morreu(Q,m);for(const c of Q.alvos)if(c.vida>0){c.vida=0;q_quebrou(Q,c)}
   Q.falhou=false;if(Q.guard)Q.guard.vida=Math.max(1,Q.guard.vida);if(Q.tipo=="extra")Q.bichos=[];
@@ -1590,7 +1583,9 @@ const ganhoNovo=()=>({uid:sessao.uid,id:b64(crypto.getRandomValues(new Uint8Arra
 const anota=()=>{try{localStorage.setItem("mythicera-quest",JSON.stringify([ganhos,enviando].filter(Boolean)))}catch(e){}};
 const temGanho=g=>g&&(g.xp||g.ouro||g.tokens||g.guilda||g.boss||Object.keys(g.conta).length);
 function lote(){if(!ganhos||ganhos.uid!=sessao.uid)ganhos=ganhoNovo();return ganhos}
-const melhorBoss=(a,b)=>!a||b&&b.b>=a.b?b&&a&&a.b==b.b?{b:b.b,p:Math.max(a.p,b.p),pago:a.pago||b.pago}:b:a;
+const venceuBoss=m=>!m?0:m.pago?2:+m.n||0;   // quantas vezes o boss deste horário já caiu
+/** O mais adiantado de dois registros: mais vitórias primeiro, depois a vida que ele já perdeu */
+const melhorBoss=(a,b)=>!a?b:!b?a:+a.b!=+b.b?(+b.b>+a.b?b:a):venceuBoss(a)!=venceuBoss(b)?(venceuBoss(b)>venceuBoss(a)?b:a):{...a,p:Math.max(+a.p||0,+b.p||0)};
 /** Missões do passe que contam coisas da quest: só as que o jogo do PC já sorteou para hoje e para esta semana */
 function contaMissoes(d,k,n,raca=""){
   const p=d.passe;if(!p)return;if(["sala","monstro","skill"].includes(k))contaMissoes(d,"c_"+k,n,H[d.herois[d.ativo].id].r);
@@ -1604,8 +1599,11 @@ function aplica(d,g){
   for(const k in g.conta)contaMissoes(d,k,g.conta[k]);
   d.ativo=era;
   if(g.boss){const s=d.social=d.social||{},m=s.boss||{};
-    if(+(m.b??-1)<=g.boss.b){const foi=+m.b==g.boss.b&&m.pago;s.boss={b:g.boss.b,p:Math.max(+m.b==g.boss.b?+m.p||0:0,Math.round(g.boss.p*1e4)/1e4),pago:!!(foi||g.boss.pago)};
-      if(g.boss.pago&&!foi){s.vencidos=(+s.vencidos||0)+1;d.cofre.tokens=+d.cofre.tokens+3;d.cofre.ouro=+d.cofre.ouro+Math.round(15*basico(d));g.guilda+=5}}}
+    if(+(m.b??-1)<=g.boss.b){
+      const mesmo=+m.b==g.boss.b,tinha=mesmo?venceuBoss(m):0,tem=venceuBoss(g.boss),n=Math.max(tinha,tem);
+      const p=tem>tinha?+g.boss.p||0:tem==tinha?Math.max(mesmo?+m.p||0:0,+g.boss.p||0):+m.p||0;
+      s.boss={b:g.boss.b,p:n>=2?1:Math.round(p*1e4)/1e4,n,pago:n>=2};
+      for(let i=tinha;i<tem;i++){const x=i?.5:1;s.vencidos=(+s.vencidos||0)+1;d.cofre.tokens=+d.cofre.tokens+Math.ceil(3*x);d.cofre.ouro=+d.cofre.ouro+Math.round(15*x*basico(d));g.guilda+=Math.ceil(5*x)}}}
   if(g.tokens)d.cofre.tokens=+d.cofre.tokens+g.tokens;
   const gu=d.social&&d.social.guilda;if(g.guilda&&gu&&gu.cod){if(+gu.sem!=q_semana()){gu.sem=q_semana();gu.eu=0;for(const c in gu.m||{})gu.m[c].p=0}gu.eu=+gu.eu+g.guilda}
 }
@@ -1633,14 +1631,14 @@ async function sobraDaQuest(){
 }
 /** O save como ele fica com tudo o que a quest já rendeu */
 function agoraQ(){const d=passa(structuredClone(save.dados),true);for(const g of [enviando,ganhos])if(g)aplica(d,structuredClone(g));return d}
-const bossFeito=(d=save.dados)=>{const m=melhorBoss(melhorBoss((d.social||{}).boss,enviando&&enviando.boss),ganhos&&ganhos.boss)||{},b=q_bloco();return {feito:+m.b>b||+m.b==b&&!!m.pago,p:+m.b==b?+m.p||0:0}};
+const bossFeito=(d=save.dados)=>{const m=melhorBoss(melhorBoss((d.social||{}).boss,enviando&&enviando.boss),ganhos&&ganhos.boss)||{},b=q_bloco();const n=+m.b>b?2:+m.b==b?venceuBoss(m):0;return {feito:n>=2||q_some()<=0,venceu:n>=2,n,p:+m.b==b&&n<2?+m.p||0:0}};
 
 // ---------- entrada, na tela principal
 function portas(pc){
-  const f=bossFeito(),w=Q_MUNDIAIS[q_boss()],falta=relogio(q_falta());
+  const f=bossFeito(),w=Q_MUNDIAIS[q_boss()],falta=relogio(q_falta()),some=relogio(Math.max(0,q_some()));
   return el("div",{class:"portas"},
     el("button",{class:"porta forte","data-f":"quest",disabled:pc||ocupado,onclick:()=>abreQuest()},el("strong",{},"Entrar na quest"),el("small",{},"Masmorra em grupo, com o herói que está na quest")),
-    el("button",{class:"porta","data-f":"boss",disabled:pc||ocupado||f.feito,onclick:()=>abreQuest(true)},el("strong",{},f.feito?"Boss mundial vencido":w.nome),el("small",{},f.feito?"O próximo nasce em "+falta:"Boss mundial, vai embora em "+falta+(f.p?`. Já perdeu ${Math.floor(f.p*100)}% da vida`:""))));
+    el("button",{class:"porta","data-f":"boss",disabled:pc||ocupado||f.feito,onclick:()=>abreQuest(true)},el("strong",{},f.venceu?"Boss mundial vencido":f.feito?"Boss mundial foi embora":w.nome),el("small",{},f.feito?"O próximo nasce em "+falta:(f.n?"Lutar de novo por 50% do prêmio, vai embora em ":"Boss mundial, vai embora em ")+some+(f.p?`. Já perdeu ${Math.floor(f.p*100)}% da vida`:""))));
 }
 let grupoIA=null;
 function idsDoGrupo(id){
@@ -1653,7 +1651,7 @@ async function abreQuest(boss=false){
   if(ocupado||aberto(save)||T&&!T.quest)return;const h=save.dados.herois[save.dados.ativo];
   if(boss&&bossFeito().feito)return;
   if(T)largaQuest();if(!auras){auras=[];pede("GET","/rest/v1/distintivos?select=tipo&user_id=eq."+sessao.uid,null,true).then(([s,j])=>{if(s==200&&Array.isArray(j))auras=j.map(x=>x.tipo)}).catch(()=>{})}
-  CENA=null;const b=q_bloco(),bo=boss?{b,id:q_boss(b),p:bossFeito().p}:null;
+  CENA=null;const b=q_bloco(),bo=boss?{b,id:q_boss(b),p:bossFeito().p,n:bossFeito().n}:null;
   const Q=T=novaQuest({tema:bo?Q_MUNDIAIS[bo.id].tema:novoTema(),ids:idsDoGrupo(h.id),ren:+h.ren||0,boss:bo});talentosDaQuest(Q);
   Q.antes=retratoXP();Object.assign(Q,{L:{l:Q.l,coisas:[]},vis:Q.l,fx:[],nums:[],marcas:[],coisas:[],cena:{blocos:[],discos:[],zumbis:[],pocas:[]},salvaT:12,hudT:0,certo:""});
   document.body.style.overflow="hidden";let d=$("luta");if(d)d.remove();
@@ -1674,7 +1672,7 @@ async function abreQuest(boss=false){
 }
 function largaQuest(){if(!T)return;cancelAnimationFrame(T.raf);guardaBoss();if(T.g3){T.g3.acaba();T.g3=null}}
 function fechaQuest(){if(!T)return;largaQuest();T=null;palco=null;const d=$("luta");if(d)d.remove();document.body.style.overflow="";escopo="";pinta();enviaQuest().then(()=>enviaQuest()).then(()=>{escopo="";pinta()});if(history.state&&history.state.luta)history.back()}
-function guardaBoss(pago=false){if(T&&T.mundial&&(T.boss.p>0||pago)){const g=lote();g.boss=melhorBoss(g.boss,{b:T.boss.b,p:T.boss.p,pago});anota()}}
+function guardaBoss(pago=false){if(T&&T.mundial&&(T.boss.p>0||pago)){if(T.venceu&&!pago)return;const g=lote(),n=T.boss.n+(pago?1:0);g.boss=melhorBoss(g.boss,{b:T.boss.b,p:pago?(n>=2?1:0):T.boss.p,n,pago:n>=2});anota()}}
 
 // ---------- toque
 function usaSkill(q){if(!T||!T.quest||!T.g3||T.pausa)return;T.fila=null;if(!q_usa(T,0,q))T.fila={q,ate:T.tempo+.6};      // tocou um instante antes da hora: sai assim que der
@@ -1701,7 +1699,7 @@ function trataQ(Q){
     else if(e.t=="tiro")Q.fx.push({...e,t0:0,dur:.3});
     else if(e.t=="ataque"&&!e.corpo)Q.fx.push({t:"tiro",de:e.de,para:e.para,cor:e.cor,t0:0,dur:.22});
     else if(e.t=="cai"&&!e.a.ef)Q.fx.push({t:"bum",p:e.a.sh.c,r:e.a.sh.r,cor:e.a.cor,t0:0,dur:.4});
-    else if(e.t=="venceu_boss"){guardaBoss(true);g.guilda+=0;enviaQuest();Q.venceu=true}
+    else if(e.t=="venceu_boss"){guardaBoss(true);Q.venceu=true;enviaQuest()}
     if(Q.g3)Q.g3.senteQ(e);
   }
   Q.ev=[];if(mudou)Q.sujo=true;
@@ -1726,7 +1724,9 @@ function subiram(Q){
 }
 function fimDoBoss(Q){
   cancelAnimationFrame(Q.raf);const w=Q_MUNDIAIS[Q.boss.id],g=Q.ganhou;
-  const x=el("div",{class:"qs-fim"},el("h2",{},w.nome+" caiu!"),el("p",{},"+3 tokens, +"+mil(15*basico(save.dados))+" de ouro e +"+relogio(g.xp)+" de XP."),subiram(Q),el("div",{class:"par"},el("button",{onclick:()=>fechaQuest()},"Voltar"),el("button",{class:"forte",onclick:()=>abreQuest()},"Ir para a quest")));
+  const x_=q_parte(Q.boss),mais=!Q.fugiu&&!bossFeito().feito;
+  const x=el("div",{class:"qs-fim"},el("h2",{},w.nome+(Q.fugiu?" foi embora":" caiu!")),el("p",{},Q.fugiu?`O tempo dele acabou. O XP da luta é seu: +${relogio(g.xp)}.`:`+${Math.ceil(3*x_)} tokens, +${mil(15*x_*basico(save.dados))} de ouro e +${relogio(g.xp)} de XP.`),subiram(Q),
+    el("div",{class:"par"},el("button",{onclick:()=>fechaQuest()},"Voltar"),el("button",{class:mais?"":"forte",onclick:()=>abreQuest()},"Ir para a quest"),mais?el("button",{class:"forte",onclick:()=>abreQuest(true)},"Lutar de novo (50%)"):null));
   $("luta").append(x);
 }
 
@@ -1758,7 +1758,7 @@ function chaoQuest(x,s){
 function hudRapido(Q){
   const h=Q.l[0],f=$("qs-furia");f.firstChild.style.width=100*Q.impeto+"%";const cheia=Q.impeto>.97;if(f.dataset.c!=String(cheia)){f.dataset.c=String(cheia);f.classList.toggle("cheia",cheia)}
   for(const b of $("qs-sk").children){const q=b.dataset.s,v=q=="ult"?1-h.carga:h.cd[q]/Q_RECARGA[q];b.children[1].style.transform=`scaleY(${cad(v,0,1)})`;b.classList.toggle("cheia",q=="ult"&&v<=0)}
-  const t=Q.pausa?"O jogo está aberto no PC. Feche o jogo para continuar aqui.":q_objetivo(Q),o=$("qs-obj");if(o.textContent!=t)o.textContent=t;
+  const t=Q.pausa?"O jogo está aberto no PC. Feche o jogo para continuar aqui.":q_objetivo(Q)+(Q.mundial&&Q.estado!="fim"?`. Vai embora em ${relogio(Math.max(0,q_some()))}`:""),o=$("qs-obj");if(o.textContent!=t)o.textContent=t;
   const bv=$("qs-bv"),c=Q.chefe&&Q.tipo=="chefe"&&Q.estado!="anda"?Q.chefe:null;bv.hidden=!c;if(c){bv.firstChild.style.width=100*Math.max(0,c.vida/c.max)+"%";const n=Q.boss?Q_MUNDIAIS[Q.boss.id].nome:Q_MONS[c.id].n;if(bv.lastChild.textContent!=n)bv.lastChild.textContent=n;bv.classList.toggle("escudo",!!c.blindado)}
   const bx=$("qs-bau"),ck=Q.mundial||Q.tipo=="extra"?"":Q.extra?"ok":Q.l.map(h=>h.id+Math.min(h.sk,Q_META)).join();if(bx.dataset.k!=ck){bx.dataset.k=ck;bx.hidden=!ck;bx.replaceChildren(...(!ck?[]:Q.extra?[el("b",{},"Sala do baú garantida!")]:Q.l.map(h=>el("span",{class:h.sk>=Q_META?"ok":""},foto(h.id),h.sk>=Q_META?"✓":String(h.sk)))))}
   const pv=$("qs-pv"),p=Q.prova;pv.hidden=!p;if(p){pv.firstChild.style.width=100*(1-p.falta/p.total)+"%";const n=(p.tipo=="escudo"?"Quebre o escudo: ":"Pare o golpe: ")+Math.ceil(p.t)+" s";if(pv.lastChild.textContent!=n)pv.lastChild.textContent=n}
@@ -1799,7 +1799,7 @@ const ABAS=[["quest","Quest","o_castelinho"],["pvp","PVP","o_m_machadao"],["loja
 let aba="quest",paginaLoja="melhorias",vagaVista="",glosVisto="",glosClasse="";
 try{const a=localStorage.getItem("mythicera-aba");if(ABAS.some(x=>x[0]==a))aba=a}catch(e){}
 /** Ícone do jogo, tirado da folha 3d/tal.webp (16 por linha) */
-function ico(n,l=32){const i=X.is[n]??0;return el("i",{class:"ic","aria-hidden":"true",style:`width:${l}px;height:${l}px;background-image:url("${BASE3D}tal.webp?1798405427");background-size:${16*l}px ${X.linhas*l}px;background-position:-${i%16*l}px -${Math.floor(i/16)*l}px`})}
+function ico(n,l=32){const i=X.is[n]??0;return el("i",{class:"ic","aria-hidden":"true",style:`width:${l}px;height:${l}px;background-image:url("${BASE3D}tal.webp?1798409679");background-size:${16*l}px ${X.linhas*l}px;background-position:-${i%16*l}px -${Math.floor(i/16)*l}px`})}
 function abasDe(mostra,v){
   let n=$("abas");if(!n){n=el("nav",{id:"abas","aria-label":"Telas"},...ABAS.map(([a,t,i])=>el("button",{"data-a":a,onclick:()=>vaiAba(a)},ico(i,30),t)));document.body.append(n)}
   n.hidden=!mostra;if(!mostra){m.className="";return}
@@ -1906,9 +1906,9 @@ function cartItem(cx,i,compra){
 const TEIA=X.teia,TOM=["#d8503a","#e0a030","#3aa878","#4a7ae0","#9a50d8"];
 const COR_VERSAO={gelo:"#8fe0ff",fogo:"#ff7a2a",sombra:"#a070ff",ouro:"#ffd25e"};
 let maeQuem="",maeCores=false,rasc=null,rascT=0;   // rasc: {id,l}, escolhas que ainda não foram para o save
-const mDe=(d,id)=>(d.maestria||{})[id]||{},nivelM=(d,id)=>VIT.filter(x=>(+mDe(d,id).p||0)>=x).length;
+const mDe=(d,id)=>(d.maestria||{})[id]||{},pontosM=(d,id)=>(+mDe(d,id).p||0)*(+d.maestria_conta==5?1:5),nivelM=(d,id)=>VIT.filter(x=>pontosM(d,id)>=x).length;
 const crusM=(d,id)=>rasc&&rasc.id==id?rasc.l:+mDe(d,id).teia==TEIA?mDe(d,id).a||[]:[],livresM=(d,id)=>Math.max(0,nivelM(d,id)-crusM(d,id).length);
-const arvores={},arvoreDe=id=>arvores[id]||(arvores[id]=fetch(`${BASE3D}t_${id}.json?1798405427`).then(r=>{if(!r.ok)throw Error("árvore "+r.status);return r.json()}).then(a=>{a.v={};for(const [p,q] of a.l){(a.v[p]=a.v[p]||[]).push(q);(a.v[q]=a.v[q]||[]).push(p)}return a}).catch(e=>{delete arvores[id];throw e}));
+const arvores={},arvoreDe=id=>arvores[id]||(arvores[id]=fetch(`${BASE3D}t_${id}.json?1798409679`).then(r=>{if(!r.ok)throw Error("árvore "+r.status);return r.json()}).then(a=>{a.v={};for(const [p,q] of a.l){(a.v[p]=a.v[p]||[]).push(q);(a.v[q]=a.v[q]||[]).push(p)}return a}).catch(e=>{delete arvores[id];throw e}));
 function ligadosM(a,l){const v=["c"];for(let i=0;i<v.length;i++)for(const x of a.v[v[i]]||[])if(l.includes(x)&&!v.includes(x))v.push(x);return l.filter(x=>v.includes(x))}
 const escolhidosM=(d,id,a)=>ligadosM(a,crusM(d,id).filter(t=>a.t[t]));
 function caminhoM(a,t,pegos){
@@ -1953,11 +1953,11 @@ let teiaDiz="";const estadoTeia=t=>{teiaDiz=t;const e=$("mae-e");if(e)e.textCont
 
 // ---------- a tela
 const maeId=cx=>maeQuem&&H[maeQuem]?maeQuem:cx.hs[cx.v.ativo].id;
-TELAS.maestria={chave:cx=>{const id=maeId(cx),n=nivelM(cx.v,id);return [id,maeCores,n,n<10&&Math.floor((+mDe(cx.v,id).p-(n?VIT[n-1]:0))/(VIT[n]-(n?VIT[n-1]:0))*200),cx.bs.map(b=>[cx.hs[b].id,livresM(cx.v,cx.hs[b].id)>0]),maeCores&&[mDe(cx.v,id),ocupado]]},faz(cx){
-  const id=maeId(cx),q=mDe(cx.v,id),n=nivelM(cx.v,id),de=n?VIT[n-1]:0,u=n<10?((+q.p||0)-de)/(VIT[n]-de):1,b0=cx.bs.find(b=>cx.hs[b].id==id);
+TELAS.maestria={chave:cx=>{const id=maeId(cx),n=nivelM(cx.v,id);return [id,maeCores,n,n<10&&Math.floor((pontosM(cx.v,id)-(n?VIT[n-1]:0))/(VIT[n]-(n?VIT[n-1]:0))*200),cx.bs.map(b=>[cx.hs[b].id,livresM(cx.v,cx.hs[b].id)>0]),maeCores&&[mDe(cx.v,id),ocupado]]},faz(cx){
+  const id=maeId(cx),q=mDe(cx.v,id),n=nivelM(cx.v,id),de=n?VIT[n-1]:0,pts=pontosM(cx.v,id),u=n<10?(pts-de)/(VIT[n]-de):1,b0=cx.bs.find(b=>cx.hs[b].id==id);
   const premio=[...Object.values(X.versoes).filter(x=>x[1]==n+1).map(x=>"cor "+x[0].toLowerCase()),...Object.values(X.auras).filter(x=>x[1]==n+1).map(x=>"aura "+x[0].toLowerCase())];
   const nivel=el("div",{class:"mae-n"},el("b",{},H[id].n),el("span",{},`Maestria ${n} de 10`),el("div",{class:"barra"},el("i",{style:`width:${100*u}%`})),
-    el("small",{},n<10?`Próximo ponto: ${relogio((1-u)*3600)} de quest ou ${Math.ceil(VIT[n]-(+q.p||0)-1e-6)} vitória${VIT[n]-(+q.p||0)>1?"s":""} no PVP do PC`+(premio.length?". Libera "+premio.join(" e ")+".":"."):"Maestria completa!"));
+    el("small",{},n<10?`Faltam ${Math.ceil(VIT[n]-pts-1e-6)} pontos. No PC, cada vitória vale: guardião 1, PVP fácil 2, médio 3 e difícil 5`+(premio.length?". Libera "+premio.join(" e ")+".":"."):"Maestria completa!"));
   const quem=quemE(cx,b0,b=>{guardaTeia();maeQuem=cx.hs[b].id},b=>livresM(cx.v,cx.hs[b].id)>0);
   if(maeCores){
     const op=(k,v,t,pede,c)=>{const ab=n>=pede,usa=(k=="cor"?String(q.cor||"")==v:(+q.aura||0)==v);return el("button",{style:"--c:"+c,"data-f":k+v,"aria-pressed":String(usa),disabled:!cx.lib||!ab,onclick:()=>faz(d=>{const g=d.maestria=d.maestria||{};(g[id]=g[id]||{p:0,a:[]})[k]=v;return t+" ligada."},true)},ab?t:`${t} (maestria ${pede})`)};
@@ -1973,7 +1973,7 @@ function teiaCabe(){const e=document.querySelector(".mae");if(e)e.style.setPrope
 let teia=null,folhaT=null;const TT=[23,27,38],tamT=t=>TT[+t.split(":")[1]<2?0:+t.split(":")[1]>=8?2:1];
 function abreTeia(id){
   const cv=el("canvas",{role:"img","aria-label":"Árvore de talentos de "+H[id].n}),t=teia={id,cv,a:null,z:1,x:0,y:0,sob:"",brilho:[],lib:true,ded:new Map(),erro:""};
-  if(!folhaT){folhaT=new Image;folhaT.onload=()=>desenhaTeia();folhaT.src=BASE3D+"tal.webp?1798405427"}
+  if(!folhaT){folhaT=new Image;folhaT.onload=()=>desenhaTeia();folhaT.src=BASE3D+"tal.webp?1798409679"}
   t.rosto=new Image;t.rosto.onload=()=>teia==t&&desenhaTeia();t.rosto.src="data:image/webp;base64,"+H[id].i;
   const zoom=(v,px,py)=>{const r=cv.getBoundingClientRect(),z=cad(t.z*v,1,4),k=z/t.z;px=(px??r.left+r.width/2)-r.left-r.width/2;py=(py??r.top+(r.height-46)/2)-r.top-(r.height-46)/2;t.x=px-(px-t.x)*k;t.y=py-(py-t.y)*k;t.z=z;prende();desenhaTeia()};
   const prende=()=>{const r=cv.getBoundingClientRect(),lx=r.width/2*(t.z-1)+30*(t.z>1),ly=r.height/2*(t.z-1)+30*(t.z>1);t.x=cad(t.x,-lx,lx);t.y=cad(t.y,-ly,ly)};
