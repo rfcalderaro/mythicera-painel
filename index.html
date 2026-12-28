@@ -314,10 +314,10 @@ function estado(h,b){
 // ---------- tela
 // os modelos, as arenas e o motor 3D moram ao lado da página; o painel do PC busca no endereço do celular
 const BASE=LOCAL&&!window.TESTE3D?"https://rfcalderaro.github.io/mythicera-painel/":"",BASE3D=BASE+"3d/";
-let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798466230";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
+let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798471008";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
 const prazo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error("demorou")),ms))]);
 document.documentElement.style.setProperty("--cena",`url("${new URL(BASE3D+"a_coliseu.webp",location.href)}")`);
-const IC=i=>BASE3D+"i_"+i+".webp?1798466230";
+const IC=i=>BASE3D+"i_"+i+".webp?1798471008";
 const classe=id=>el("img",{class:"cl",src:"data:image/webp;base64,"+CLASSE[H[id].r],alt:RACAS[H[id].r].nome,title:RACAS[H[id].r].nome});
 const foto=id=>el("img",{src:"data:image/webp;base64,"+H[id].i,alt:""});
 const corpoDe=id=>el("img",{src:BASE3D+"c_"+id+".webp",alt:"",onerror(){this.onerror=null;this.src="data:image/webp;base64,"+H[id].i}});
@@ -1806,7 +1806,7 @@ const ABAS=[["quest","Quest","o_castelinho"],["pvp","PVP","o_m_machadao"],["loja
 let aba="quest",paginaLoja="melhorias",vagaVista="",glosVisto="",glosClasse="";
 try{const a=localStorage.getItem("mythicera-aba");if(ABAS.some(x=>x[0]==a))aba=a}catch(e){}
 /** Ícone do jogo, tirado da folha 3d/tal.webp (16 por linha) */
-function ico(n,l=32){const i=X.is[n]??0;return el("i",{class:"ic","aria-hidden":"true",style:`width:${l}px;height:${l}px;background-image:url("${BASE3D}tal.webp?1798466230");background-size:${16*l}px ${X.linhas*l}px;background-position:-${i%16*l}px -${Math.floor(i/16)*l}px`})}
+function ico(n,l=32){const i=X.is[n]??0;return el("i",{class:"ic","aria-hidden":"true",style:`width:${l}px;height:${l}px;background-image:url("${BASE3D}tal.webp?1798471008");background-size:${16*l}px ${X.linhas*l}px;background-position:-${i%16*l}px -${Math.floor(i/16)*l}px`})}
 function abasDe(mostra,v){
   let n=$("abas");if(!n){n=el("nav",{id:"abas","aria-label":"Telas"},...ABAS.map(([a,t,i])=>el("button",{"data-a":a,onclick:()=>vaiAba(a)},ico(i,30),t)));document.body.append(n)}
   n.hidden=!mostra;if(!mostra){m.className="";return}
@@ -1836,7 +1836,7 @@ function poeRel(d,c,n){const g=gav(d,"reliquias");g[c]=(+g[c]||0)+n;if(g[c]<=0)d
 const vendaRel=(d,c)=>{const r=relDe(c).r;return r==2?{tokens:10}:{ouro:Math.round([10,40][r]*basico(d))}};
 const vendaTudo=d=>{const t={};for(const [c,n] of guardadas(d))if(!presa(d,c)){const p=vendaRel(d,c);for(const r in p)t[r]=(t[r]||0)+p[r]*n}return t};
 const peca=(d,v)=>{const c=(d.armadura||{})[v];return X.conjuntos[c]?c:""},completo=d=>{const c=peca(d,"elmo");return c&&Object.keys(X.vagas).every(v=>peca(d,v)==c)?c:""};
-const melhorNivel=d=>{basico(d);return d.cofre.melhor},aberta=(d,c)=>melhorNivel(d)>=X.conjuntos[c][2];
+const melhorNivel=d=>{basico(d);return d.cofre.melhor},faltaAntes=(d,c)=>{let q="";for(const k in X.conjuntos){if(k==c)break;if(!Object.keys(X.vagas).every(v=>(d.forjadas||{})[k+"/"+v]))q=k}return q},aberta=(d,c)=>melhorNivel(d)>=X.conjuntos[c][2]&&!faltaAntes(d,c);
 const bonusDe=c=>{const x=X.conjuntos[c];return `+${Math.round(x[4]*100)}% de dano, −${Math.round(x[5]*100)}% de dano sofrido e −${Math.round(x[6]*100)}% de dano de status`};
 const compraMel=q=>d=>{const p=precoMel(d,q),n=melhoria(d,q[0]);if(n>=q[2]||!pode(d,p))return "";paga(d,p);gc(d,"melhorias")[q[0]]=n+1;return `${q[1]}: nível ${n+1}.`};
 const compraItem=i=>d=>{const p=precoItem(d,i);if(!pode(d,p))return "";paga(d,p);gc(d,"itens")[i[0]]=quantos(d,i[0])+1;return `${i[1]} comprada.`};
@@ -1872,7 +1872,7 @@ const TELAS={
       q=="armaduras"?el("p",{class:"nota"},"Cada peça vale para os 4 heróis. O bônus só aparece com as 4 peças do mesmo conjunto."):null,
       el("div",{class:"lista"},...(q=="melhorias"?X.melhorias.map(x=>{const n=melhoria(d,x[0]),p=precoMel(d,x),cheio=n>=x[2];return el("div",{class:"cart"},ico(x[4],52),el("div",{},el("h3",{},x[1]),el("p",{},x[3]),el("div",{class:"niv","aria-label":`nível ${n} de ${x[2]}`},...Array.from({length:x[2]},(_,i)=>el("i",{class:i<n?"t":""}))),cheio?null:preco(d,p)),el("div",{class:"bt"},cheio?el("span",{style:"color:var(--verde)"},"Máximo"):bt(cx,"m"+x[0],pode(d,p)?"Melhorar":"Falta saldo",pode(d,p),compraMel(x),pode(d,p)?"forte":"","Melhorar "+x[1])))}):
         q=="itens"?X.itens.map(i=>cartItem(cx,i,true)):
-        Object.entries(X.conjuntos).map(([c,x])=>{const ab=aberta(d,c),po=pode(d,x[7]);return el("div",{class:"cart",style:"grid-template-columns:1fr;--c:"+x[3]},el("div",{},el("h3",{style:"color:"+x[3]},x[0]),el("p",{},`${x[1]}. ${bonusDe(c)}.`),ab?preco(d,x[7]):el("p",{style:"color:var(--ruim)"},`Abre quando uma quest chegar ao nível ${x[2]}.`)),
+        Object.entries(X.conjuntos).map(([c,x])=>{const ab=aberta(d,c),po=pode(d,x[7]);return el("div",{class:"cart",style:"grid-template-columns:1fr;--c:"+x[3]},el("div",{},el("h3",{style:"color:"+x[3]},x[0]),el("p",{},`${x[1]}. ${bonusDe(c)}.`),ab?preco(d,x[7]):el("p",{style:"color:var(--ruim)"},[faltaAntes(d,c)?`Primeiro complete: ${X.conjuntos[faltaAntes(d,c)][0]}.`:"",melhorNivel(d)<x[2]?`Abre quando uma quest chegar ao nível ${x[2]}.`:""].filter(Boolean).join(" "))),
           el("div",{class:"vagas",style:"margin:6px 0 0"},...Object.entries(X.vagas).map(([v,t])=>{const tenho=(d.forjadas||{})[c+"/"+v];return el("button",{"data-f":"f"+c+v,disabled:!cx.lib||tenho||!ab||!po,"aria-label":`Forjar ${t}, ${x[0]}`,style:tenho?"opacity:1":"",onclick:()=>{if(certeza==c+v)faz(forja(c,v));else{certeza=c+v;escopo="";pinta()}}},ico("arm_"+v,46),t,el("span",{style:`color:${tenho?"var(--verde)":"var(--ouro)"}`},tenho?"Feita":certeza==c+v?"Confirmar":"Forjar"))})))})))].filter(Boolean)}},
   bolsa:{chave:cx=>[ocupado,Math.floor(cx.v.cofre.ouro/100),cx.v.cofre.tokens,tem(cx.v,"reliquias"),cx.v.cofre.itens,cx.v.cofre.armados,Math.ceil(((cx.v.cofre.efeitos||{}).pedra_xp-HORA())/60)],faz(cx){
     const d=cx.v,pt=(r,n,t)=>el("div",{class:"pote"},ico(ICONE_DE[r],54),el("small",{},n),el("b",{},mil(tem(d,r))),el("small",{},t));
@@ -1915,7 +1915,7 @@ const COR_VERSAO={gelo:"#8fe0ff",fogo:"#ff7a2a",sombra:"#a070ff",ouro:"#ffd25e"}
 let maeQuem="",maeCores=false,rasc=null,rascT=0;   // rasc: {id,l}, escolhas que ainda não foram para o save
 const mDe=(d,id)=>(d.maestria||{})[id]||{},pontosM=(d,id)=>(+mDe(d,id).p||0)*(+d.maestria_conta==5?1:5),nivelM=(d,id)=>VIT.filter(x=>pontosM(d,id)>=x).length;
 const crusM=(d,id)=>rasc&&rasc.id==id?rasc.l:+mDe(d,id).teia==TEIA?mDe(d,id).a||[]:[],livresM=(d,id)=>Math.max(0,nivelM(d,id)-crusM(d,id).length);
-const arvores={},arvoreDe=id=>arvores[id]||(arvores[id]=fetch(`${BASE3D}t_${id}.json?1798466230`).then(r=>{if(!r.ok)throw Error("árvore "+r.status);return r.json()}).then(a=>{a.v={};for(const [p,q] of a.l){(a.v[p]=a.v[p]||[]).push(q);(a.v[q]=a.v[q]||[]).push(p)}return a}).catch(e=>{delete arvores[id];throw e}));
+const arvores={},arvoreDe=id=>arvores[id]||(arvores[id]=fetch(`${BASE3D}t_${id}.json?1798471008`).then(r=>{if(!r.ok)throw Error("árvore "+r.status);return r.json()}).then(a=>{a.v={};for(const [p,q] of a.l){(a.v[p]=a.v[p]||[]).push(q);(a.v[q]=a.v[q]||[]).push(p)}return a}).catch(e=>{delete arvores[id];throw e}));
 function ligadosM(a,l){const v=["c"];for(let i=0;i<v.length;i++)for(const x of a.v[v[i]]||[])if(l.includes(x)&&!v.includes(x))v.push(x);return l.filter(x=>v.includes(x))}
 const escolhidosM=(d,id,a)=>ligadosM(a,crusM(d,id).filter(t=>a.t[t]));
 function caminhoM(a,t,pegos){
@@ -1980,7 +1980,7 @@ function teiaCabe(){const e=document.querySelector(".mae");if(e)e.style.setPrope
 let teia=null,folhaT=null;const TT=[23,27,38],tamT=t=>TT[+t.split(":")[1]<2?0:+t.split(":")[1]>=8?2:1];
 function abreTeia(id){
   const cv=el("canvas",{role:"img","aria-label":"Árvore de talentos de "+H[id].n}),t=teia={id,cv,a:null,z:1,x:0,y:0,sob:"",brilho:[],lib:true,ded:new Map(),erro:""};
-  if(!folhaT){folhaT=new Image;folhaT.onload=()=>desenhaTeia();folhaT.src=BASE3D+"tal.webp?1798466230"}
+  if(!folhaT){folhaT=new Image;folhaT.onload=()=>desenhaTeia();folhaT.src=BASE3D+"tal.webp?1798471008"}
   t.rosto=new Image;t.rosto.onload=()=>teia==t&&desenhaTeia();t.rosto.src="data:image/webp;base64,"+H[id].i;
   const zoom=(v,px,py)=>{const r=cv.getBoundingClientRect(),z=cad(t.z*v,1,4),k=z/t.z;px=(px??r.left+r.width/2)-r.left-r.width/2;py=(py??r.top+(r.height-46)/2)-r.top-(r.height-46)/2;t.x=px-(px-t.x)*k;t.y=py-(py-t.y)*k;t.z=z;prende();desenhaTeia()};
   const prende=()=>{const r=cv.getBoundingClientRect(),lx=r.width/2*(t.z-1)+30*(t.z>1),ly=r.height/2*(t.z-1)+30*(t.z>1);t.x=cad(t.x,-lx,lx);t.y=cad(t.y,-ly,ly)};
