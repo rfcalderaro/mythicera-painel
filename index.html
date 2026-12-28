@@ -316,10 +316,10 @@ function estado(h,b){
 // ---------- tela
 // os modelos, as arenas e o motor 3D moram ao lado da página; o painel do PC busca no endereço do celular
 const BASE=LOCAL&&!window.TESTE3D?"https://rfcalderaro.github.io/mythicera-painel/":"",BASE3D=BASE+"3d/";
-let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798474653";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
+let motor=null;const abreMotor=()=>motor||(motor=new Promise((ok,ruim)=>{const s=document.createElement("script");s.src=BASE3D+"jogo3d.js?1798486549";s.onload=()=>{C3D.configura({base:BASE,semMov});ok(C3D)};s.onerror=()=>{motor=null;s.remove();ruim(Error("sem o motor 3D"))};document.head.append(s)}));
 const prazo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error("demorou")),ms))]);
 document.documentElement.style.setProperty("--cena",`url("${new URL(BASE3D+"a_coliseu.webp",location.href)}")`);
-const IC=i=>BASE3D+"i_"+i+".webp?1798474653";
+const IC=i=>BASE3D+"i_"+i+".webp?1798486549";
 const classe=id=>el("img",{class:"cl",src:"data:image/webp;base64,"+CLASSE[H[id].r],alt:RACAS[H[id].r].nome,title:RACAS[H[id].r].nome});
 const foto=id=>el("img",{src:"data:image/webp;base64,"+H[id].i,alt:""});
 const corpoDe=id=>el("img",{src:BASE3D+"c_"+id+".webp",alt:"",onerror(){this.onerror=null;this.src="data:image/webp;base64,"+H[id].i}});
@@ -1250,7 +1250,7 @@ const Q_MUNDIAIS={"m_kraken": {"modelo": "kraken", "tema": "gelo", "nome": "Krak
 const Q_EL={agua:"#4ab4f0",fogo:"#ff7a2a",mente:"#c060ff",veneno:"#8fd13a",pedra:"#d0a070",metal:"#a8c8f0",ouro:"#ffd23a",areia:"#e0bc78",luz:"#fff0a0",gelo:"#8ed8ff"};
 const Q_TIPOS={corpo:{vida:110,vel:3.7,alc:2.4,pre:.5,pausa:1.3,e:.92},veloz:{vida:55,vel:5.6,alc:2,pre:.32,pausa:1,e:.74},tiro:{vida:70,vel:3.3,alc:11,pre:.55,pausa:1.9,e:.88},bruto:{vida:230,vel:2.5,alc:3.4,pre:.95,pausa:1.9,e:1.32}};
 const Q_DIZ={entrada:"Vença os monstros da entrada",luta:"Vença os monstros",elite:"Vençam o campeão",chefe:"Vença o chefe"};
-const Q_XP={monstro:1.5,bau:15,chefe:25,skill:3,cristal:3},Q_SKILLS_BAU=12,Q_RECARGA={s1:2.3,s2:1.6,s3:4.6},Q_VIDA=3.4;   // Q_VIDA acerta a duração com a medida no PC
+const Q_XP={monstro:1.5,bau:15,chefe:25,skill:3,cristal:3},Q_SKILLS_BAU=12,Q_RECARGA={s1:2.3,s2:1.6,s3:4.6},Q_VIDA=2.72;   // Q_VIDA acerta a duração com a medida no PC, para grupos de 4
 const Q_BLOCO=1800,Q_ATIVO=300,Q_PARADO=213,Q_RAPIDO=94,Q_VEZES=9.5,Q_FURIA={ataque:.26,s1:.3,s2:.12,s3:.3,ult:.6},Q_DESAFIO={ataque:2,s1:5,s2:2,s3:5,ult:10};
 const Q_CX=5,Q_CY=6,q_acaso=(a,b)=>a+Math.random()*(b-a);
 const q_cabe=p=>{let x=cad(p.x,.1,9.9),y=cad(p.y,-1,13);const c=Math.abs(x-5)+Math.abs(y-6)-10.6;if(c>0){x-=Math.sign(x-5)*c/2;y-=Math.sign(y-6)*c/2}return {x,y}};
@@ -1277,7 +1277,7 @@ function q_heroi(id,ren,ia,x,y){
 }
 const q_tal=(h,slot)=>1+tal(h,"dano:"+slot)+tal(h,"tudo")+tal(h,"crit");      // na quest os talentos de dano, crítico e recarga também valem
 const Q_POSTO=[[0,0],[-1.5,.7],[1.5,.7],[-.9,1.9],[.9,1.9]];
-/** o: {tema, ids:[eu,4 da IA], ren, boss:null|{b,id,p}} */
+/** o: {tema, ids:[eu,3 da IA], ren, boss:null|{b,id,p}} */
 function novaQuest(o){
   const Q={quest:true,mundial:!!o.boss,tema:o.tema,k:Q_TEMAS[o.tema],l:[],m:[],ev:[],feitas:0,n:-1,estado:"anda",t:0,impeto:0,prova:null,fase:1,volta:24,vezes:0,baus:[],alvos:[],guard:null,avisos:[],noBau:0,skills:0,golpes:0,combo:0,comboT:0,xpT:0,xpJ:0,clica:0,boss:o.boss||null,tempo:0,ganhou:{xp:0,ouro:0,tokens:0}};
   const ev=embaralha(Q_EVENTOS[o.tema]||[]);Q.evs=Q.mundial?{}:{1:ev[0],3:ev[1],5:ev[2]};Q.extra=false;
@@ -1651,7 +1651,7 @@ function portas(pc){
 }
 let grupoIA=null;
 function idsDoGrupo(id){
-  const t=H[id].t;if(!grupoIA||grupoIA.t!=t||grupoIA.l.includes(id)){let l=embaralha(Object.keys(H).filter(i=>H[i].t==t&&i!=id));if(l.length<4)l=l.concat(embaralha(Object.keys(H).filter(i=>H[i].t==t+1)));grupoIA={t,l:l.slice(0,4)}}
+  const t=H[id].t;if(!grupoIA||grupoIA.t!=t||grupoIA.l.includes(id)){let l=embaralha(Object.keys(H).filter(i=>H[i].t==t&&i!=id));if(l.length<3)l=l.concat(embaralha(Object.keys(H).filter(i=>H[i].t==t+1)));grupoIA={t,l:l.slice(0,3)}}
   return [id,...grupoIA.l];
 }
 let ultimoTema="";
@@ -1808,7 +1808,7 @@ const ABAS=[["quest","Quest","o_castelinho"],["pvp","PVP","o_m_machadao"],["loja
 let aba="quest",paginaLoja="melhorias",vagaVista="",glosVisto="",glosClasse="";
 try{const a=localStorage.getItem("mythicera-aba");if(ABAS.some(x=>x[0]==a))aba=a}catch(e){}
 /** Ícone do jogo, tirado da folha 3d/tal.webp (16 por linha) */
-function ico(n,l=32){const i=X.is[n]??0;return el("i",{class:"ic","aria-hidden":"true",style:`width:${l}px;height:${l}px;background-image:url("${BASE3D}tal.webp?1798474653");background-size:${16*l}px ${X.linhas*l}px;background-position:-${i%16*l}px -${Math.floor(i/16)*l}px`})}
+function ico(n,l=32){const i=X.is[n]??0;return el("i",{class:"ic","aria-hidden":"true",style:`width:${l}px;height:${l}px;background-image:url("${BASE3D}tal.webp?1798486549");background-size:${16*l}px ${X.linhas*l}px;background-position:-${i%16*l}px -${Math.floor(i/16)*l}px`})}
 function abasDe(mostra,v){
   let n=$("abas");if(!n){n=el("nav",{id:"abas","aria-label":"Telas"},...ABAS.map(([a,t,i])=>el("button",{"data-a":a,onclick:()=>vaiAba(a)},ico(i,30),t)));document.body.append(n)}
   n.hidden=!mostra;if(!mostra){m.className="";return}
@@ -1931,7 +1931,7 @@ const COR_VERSAO={gelo:"#8fe0ff",fogo:"#ff7a2a",sombra:"#a070ff",ouro:"#ffd25e"}
 let maeQuem="",maeCores=false,rasc=null,rascT=0;   // rasc: {id,l}, escolhas que ainda não foram para o save
 const mDe=(d,id)=>(d.maestria||{})[id]||{},pontosM=(d,id)=>(+mDe(d,id).p||0)*(+d.maestria_conta==5?1:5),nivelM=(d,id)=>VIT.filter(x=>pontosM(d,id)>=x).length;
 const crusM=(d,id)=>rasc&&rasc.id==id?rasc.l:+mDe(d,id).teia==TEIA?mDe(d,id).a||[]:[],livresM=(d,id)=>Math.max(0,nivelM(d,id)-crusM(d,id).length);
-const arvores={},arvoreDe=id=>arvores[id]||(arvores[id]=fetch(`${BASE3D}t_${id}.json?1798474653`).then(r=>{if(!r.ok)throw Error("árvore "+r.status);return r.json()}).then(a=>{a.v={};for(const [p,q] of a.l){(a.v[p]=a.v[p]||[]).push(q);(a.v[q]=a.v[q]||[]).push(p)}return a}).catch(e=>{delete arvores[id];throw e}));
+const arvores={},arvoreDe=id=>arvores[id]||(arvores[id]=fetch(`${BASE3D}t_${id}.json?1798486549`).then(r=>{if(!r.ok)throw Error("árvore "+r.status);return r.json()}).then(a=>{a.v={};for(const [p,q] of a.l){(a.v[p]=a.v[p]||[]).push(q);(a.v[q]=a.v[q]||[]).push(p)}return a}).catch(e=>{delete arvores[id];throw e}));
 function ligadosM(a,l){const v=["c"];for(let i=0;i<v.length;i++)for(const x of a.v[v[i]]||[])if(l.includes(x)&&!v.includes(x))v.push(x);return l.filter(x=>v.includes(x))}
 const escolhidosM=(d,id,a)=>ligadosM(a,crusM(d,id).filter(t=>a.t[t]));
 function caminhoM(a,t,pegos){
@@ -1996,7 +1996,7 @@ function teiaCabe(){const e=document.querySelector(".mae");if(e)e.style.setPrope
 let teia=null,folhaT=null;const TT=[23,27,38],tamT=t=>TT[+t.split(":")[1]<2?0:+t.split(":")[1]>=8?2:1];
 function abreTeia(id){
   const cv=el("canvas",{role:"img","aria-label":"Árvore de talentos de "+H[id].n}),t=teia={id,cv,a:null,z:1,x:0,y:0,sob:"",brilho:[],lib:true,ded:new Map(),erro:""};
-  if(!folhaT){folhaT=new Image;folhaT.onload=()=>desenhaTeia();folhaT.src=BASE3D+"tal.webp?1798474653"}
+  if(!folhaT){folhaT=new Image;folhaT.onload=()=>desenhaTeia();folhaT.src=BASE3D+"tal.webp?1798486549"}
   t.rosto=new Image;t.rosto.onload=()=>teia==t&&desenhaTeia();t.rosto.src="data:image/webp;base64,"+H[id].i;
   const zoom=(v,px,py)=>{const r=cv.getBoundingClientRect(),z=cad(t.z*v,1,4),k=z/t.z;px=(px??r.left+r.width/2)-r.left-r.width/2;py=(py??r.top+(r.height-46)/2)-r.top-(r.height-46)/2;t.x=px-(px-t.x)*k;t.y=py-(py-t.y)*k;t.z=z;prende();desenhaTeia()};
   const prende=()=>{const r=cv.getBoundingClientRect(),lx=r.width/2*(t.z-1)+30*(t.z>1),ly=r.height/2*(t.z-1)+30*(t.z>1);t.x=cad(t.x,-lx,lx);t.y=cad(t.y,-ly,ly)};
